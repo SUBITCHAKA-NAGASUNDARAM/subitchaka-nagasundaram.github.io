@@ -1,818 +1,904 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Subitchaka Nagasundaram | Digital Growth Consultant</title>
-  <meta name="description" content="Senior Digital Growth Consultant specialising in E-Commerce, Fintech, and B2B SaaS — driving measurable revenue through paid media, automation, and lifecycle strategy." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Subitchaka Nagasundaram: Marketing Operations, Lifecycle, Performance Marketing and SEO/GEO/AEO specialist based in Brampton, Ontario. Available immediately for remote roles across Canada.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231C2E4A'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='900' fill='%23D4AF37' text-anchor='middle'%3ESN%3C/text%3E%3C/svg%3E">
+<title>Subitchaka Nagasundaram: Marketing Operations &amp; Growth</title>
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Subitchaka Nagasundaram: Marketing Operations &amp; Growth">
+<meta property="og:description" content="Marketing Operations, Lifecycle, Performance Marketing and SEO/GEO/AEO specialist based in Brampton, Ontario. Available immediately for remote roles across Canada.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Subitchaka Nagasundaram: Marketing Operations &amp; Growth">
+<meta name="twitter:description" content="Marketing Operations, Lifecycle, Performance Marketing and SEO/GEO/AEO specialist based in Brampton, Ontario. Available immediately for remote roles across Canada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500;1,6..72,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* Nova Knights brand palette: exact, from Subi's brand sheet
+   Core logo:  Midnight Navy #1C2E4A · Luminous Champagne Gold #D4AF37 · Crisp White #FFFFFF
+   Web/UI 60/30/10: White Onyx #FDFDFD (60% base) · Deep Teal #005F6B (30% brand) · Amber Gold #F39C12 (10% action) */
+:root{
+  color-scheme:light;
+  --navy:#1C2E4A;
+  --champagne:#D4AF37;
+  --white:#FFFFFF;
+  --onyx:#FDFDFD;
+  --teal:#005F6B;
+  --amber:#F39C12;
+  --ink:#1C2E4A;
+  --muted:#46536b;
+  --faint:#64718c;
+  --line:#dde2ea;
+  --line-strong:#c2cbdb;
+  --teal-tint:#e7f0f1;
+  --gold-tint:#faf3dd;
+  --max:1240px;
+  --ease:cubic-bezier(.22,.61,.21,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:clip}
+body{margin:0;background:var(--onyx);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16.5px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+::selection{background:var(--champagne);color:var(--navy)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+@media(min-width:820px){.wrap{padding:0 44px}}
+.serif-i{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:500}
+.mono{font-family:"IBM Plex Mono",monospace}
 
-    :root {
-      --sand:      #F7F3EE;
-      --sand2:     #EDE7DF;
-      --forest:    #1C3A2E;
-      --forest2:   #254D3C;
-      --rose:      #D4846E;
-      --rose-lt:   #EFC4B8;
-      --sage:      #6B8F76;
-      --sage-lt:   #C2D5C8;
-      --ink:       #1A1A1A;
-      --mid:       #5A5A5A;
-      --light:     #9A9A9A;
-      --rule:      #DDD7CF;
-      --white:     #FFFFFF;
-      --card:      #FFFFFF;
-    }
+/* ---------- scroll progress ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--champagne),var(--amber));z-index:120}
 
-    html { scroll-behavior: smooth; }
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:100;background:rgba(253,253,253,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .3s var(--ease)}
+.nav.scrolled{box-shadow:0 10px 34px -18px rgba(28,46,74,.35)}
+.nav-in{display:flex;align-items:center;gap:16px;min-height:68px;transition:min-height .3s var(--ease)}
+.nav.scrolled .nav-in{min-height:56px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.brand-mark{width:40px;height:40px;flex:none;background:var(--navy);color:var(--champagne);display:grid;place-items:center;font-weight:900;font-size:15px;letter-spacing:.04em;box-shadow:4px 4px 0 var(--teal)}
+.brand-name{font-weight:800;letter-spacing:-.01em;line-height:1.15;white-space:nowrap}
+.brand-name small{display:block;font-weight:600;color:var(--faint);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+.nav-links{margin-left:auto;display:flex;align-items:center;gap:2px}
+.nav-links a{text-decoration:none;font-weight:600;font-size:14.5px;color:var(--muted);padding:10px 12px;position:relative;min-height:42px;display:inline-flex;align-items:center}
+.nav-links a:not(.cta)::after{content:"";position:absolute;left:12px;right:12px;bottom:5px;height:2px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav-links a:not(.cta):hover,.nav-links a.active{color:var(--navy)}
+.nav-links a:not(.cta):hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.nav-links a.cta{background:var(--amber);color:var(--navy);font-weight:800;padding:10px 18px;margin-left:10px;transition:background .2s,transform .2s}
+.nav-links a.cta:hover{background:var(--champagne);transform:translateY(-1px)}
+@media(max-width:760px){
+  .nav-links a:not(.cta){display:none}
+  .nav-links{flex:none}
+  .brand{flex:1 1 auto;min-width:0;gap:10px}
+  .brand-mark{width:36px;height:36px}
+  .brand-name{font-size:14.5px;white-space:normal;line-height:1.2;min-width:0}
+  .brand-name small{display:none}
+  .nav-links a.cta{margin-left:0;padding:10px 15px}
+}
 
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--sand);
-      color: var(--ink);
-      overflow-x: hidden;
-    }
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-ghost{position:absolute;right:-2%;top:-6%;font-size:clamp(16rem,34vw,30rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(0,95,107,.16);font-family:"Newsreader",serif;pointer-events:none;user-select:none;will-change:transform}
+.hero-ring{position:absolute;left:-140px;bottom:-180px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(212,175,55,.5);pointer-events:none;will-change:transform}
+.hero-ring::after{content:"";position:absolute;inset:46px;border-radius:50%;border:1px dashed rgba(0,95,107,.3)}
+.hero-in{position:relative;padding-top:56px;padding-bottom:64px}
+@media(min-width:980px){.hero-in{padding-top:92px;padding-bottom:96px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.72fr);gap:72px;align-items:start}}
+.avail{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--teal);color:var(--teal);padding:7px 14px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--white)}
+.avail .dot{width:8px;height:8px;border-radius:50%;background:#1a9e54;box-shadow:0 0 0 4px rgba(26,158,84,.16);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(26,158,84,.18)}50%{box-shadow:0 0 0 7px rgba(26,158,84,.05)}}
+h1{margin:28px 0 0;font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.14;text-transform:uppercase;font-size:clamp(1.85rem,9.5vw,4.9rem);color:var(--navy);max-width:100%}
+h1 .name-line{display:block;white-space:nowrap;font:inherit;letter-spacing:inherit}
+h1 .line2{color:var(--teal)}
+@media(min-width:980px){h1{font-size:clamp(3.4rem,5.8vw,4.9rem)}}
+h1 .gold-rule{display:block;width:88px;height:6px;background:linear-gradient(90deg,var(--champagne),var(--amber));margin-top:24px}
+.pronounce{color:var(--faint);font-size:13px;margin:16px 0 0;font-family:"IBM Plex Mono",monospace}
+.role{font-size:clamp(1.08rem,2.4vw,1.35rem);font-weight:700;line-height:1.4;margin:22px 0 0;max-width:34ch}
+.role em{color:var(--teal);font-style:normal}
+.lede{color:var(--muted);max-width:60ch;margin:16px 0 0;font-size:1.03rem}
+.lede strong{color:var(--navy)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:13px 22px;font-weight:800;font-size:15px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:inherit;transition:transform .18s var(--ease),background .18s,color .18s,box-shadow .18s}
+.btn svg{width:17px;height:17px;flex:none;transition:transform .18s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn:active{transform:translateY(1px)}
+.btn-navy{background:var(--navy);color:var(--white);box-shadow:5px 5px 0 var(--champagne)}
+.btn-navy:hover{background:var(--teal);transform:translate(-1px,-1px);box-shadow:7px 7px 0 var(--champagne)}
+.btn-line{background:transparent;color:var(--navy);border-color:var(--line-strong)}
+.btn-line:hover{border-color:var(--teal);color:var(--teal)}
+.btn-amber{background:var(--amber);color:var(--navy);box-shadow:5px 5px 0 rgba(0,0,0,.35)}
+.btn-amber:hover{background:var(--champagne);transform:translate(-1px,-1px)}
+.btn-ghostw{background:transparent;color:var(--white);border-color:rgba(255,255,255,.45)}
+.btn-ghostw:hover{border-color:var(--white);background:rgba(255,255,255,.08)}
 
-    /* ── NAV ──────────────────────────────────────────── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 20px 64px;
-      background: rgba(247,243,238,0.92);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--rule);
-    }
-    .nav-logo {
-      font-family: 'Playfair Display', serif;
-      font-weight: 700; font-size: 1.1rem;
-      color: var(--forest); letter-spacing: 0.01em;
-      text-decoration: none;
-    }
-    .nav-logo span { color: var(--rose); }
-    .nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
-    .nav-links a {
-      font-size: 0.8rem; font-weight: 500;
-      color: var(--mid); text-decoration: none;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--forest); }
-    .nav-cta {
-      background: var(--forest) !important;
-      color: var(--sand) !important;
-      padding: 9px 22px; border-radius: 40px;
-      font-size: 0.8rem !important; letter-spacing: 0.04em !important;
-      transition: background 0.2s !important;
-    }
-    .nav-cta:hover { background: var(--forest2) !important; color: var(--sand) !important; }
+.hero-facts{margin-top:44px;background:var(--navy);color:#e9eef6;padding:28px 28px 10px;position:relative;box-shadow:12px 12px 0 var(--teal);will-change:transform}
+@media(min-width:980px){.hero-facts{margin-top:118px}}
+.hero-facts::before{content:"♞";position:absolute;right:20px;top:14px;font-size:30px;color:var(--champagne);font-family:"Newsreader",serif}
+.hero-facts h2{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--champagne);margin:0 0 18px;font-weight:800}
+.hero-facts dl{margin:0}
+.hero-facts div{display:flex;justify-content:space-between;gap:20px;border-top:1px solid rgba(255,255,255,.14);padding:13px 0}
+.hero-facts dt{color:#9fb0c9;font-size:13.5px}
+.hero-facts dd{margin:0;font-weight:700;font-size:14.5px;text-align:right;color:var(--white)}
 
-    /* ── HERO ─────────────────────────────────────────── */
-    .hero {
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      padding: 120px 64px 80px;
-      gap: 80px;
-      position: relative;
-    }
-    .hero-left { max-width: 560px; }
-    .hero-eyebrow {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-size: 0.75rem; font-weight: 600;
-      letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--sage);
-      margin-bottom: 28px;
-    }
-    .hero-eyebrow-dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--rose); display: inline-block;
-    }
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.6rem, 4.5vw, 3.8rem);
-      font-weight: 700; line-height: 1.15;
-      color: var(--forest); margin-bottom: 28px;
-      letter-spacing: -0.01em;
-    }
-    .hero h1 em {
-      font-style: italic; color: var(--rose);
-    }
-    .hero-sub {
-      font-size: 1.05rem; font-weight: 300; line-height: 1.8;
-      color: var(--mid); margin-bottom: 48px;
-      max-width: 460px;
-    }
-    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+/* ---------- metrics ---------- */
+.metrics{background:var(--navy);color:var(--white)}
+.metrics-grid{display:grid;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.metrics-grid{grid-template-columns:repeat(4,1fr)}}
+.metric{padding:30px 22px 30px 0;border-left:1px solid rgba(255,255,255,.14);padding-left:22px}
+.metric:first-child{border-left:0;padding-left:0}
+@media(max-width:899px){.metric:nth-child(3){border-left:0;padding-left:0}.metric:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14)}}
+.metric b{display:block;font-size:clamp(2.3rem,5vw,3.2rem);font-weight:900;letter-spacing:-.03em;line-height:1;color:var(--white);font-variant-numeric:tabular-nums}
+.metric b .suffix{color:var(--champagne)}
+.metric p{margin:10px 0 0;color:#b7c4da;font-size:13.5px;line-height:1.5;max-width:26ch}
 
-    .btn-primary {
-      background: var(--forest); color: var(--sand);
-      font-family: 'DM Sans', sans-serif;
-      font-weight: 500; font-size: 0.88rem;
-      padding: 14px 32px; border-radius: 40px;
-      text-decoration: none; letter-spacing: 0.02em;
-      transition: background 0.2s, transform 0.15s;
-    }
-    .btn-primary:hover { background: var(--forest2); transform: translateY(-1px); }
-    .btn-ghost {
-      background: transparent;
-      border: 1.5px solid var(--rule);
-      color: var(--mid);
-      font-family: 'DM Sans', sans-serif;
-      font-weight: 500; font-size: 0.88rem;
-      padding: 14px 32px; border-radius: 40px;
-      text-decoration: none; letter-spacing: 0.02em;
-      transition: border-color 0.2s, color 0.2s, transform 0.15s;
-    }
-    .btn-ghost:hover { border-color: var(--forest); color: var(--forest); transform: translateY(-1px); }
+/* ---------- marquee ---------- */
+.marquee{background:var(--teal);color:var(--white);overflow:hidden;padding:14px 0;border-bottom:3px solid var(--champagne)}
+.marquee-track{display:flex;width:max-content;animation:scroll-x 34s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{display:inline-flex;align-items:center;gap:26px;padding-right:26px;font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.marquee-track i{color:var(--amber);font-style:normal;font-size:11px}
+@keyframes scroll-x{to{transform:translateX(-50%)}}
 
-    /* Hero right — value card stack */
-    .hero-right {
-      display: flex; flex-direction: column; gap: 16px;
-    }
-    .hero-value-card {
-      background: var(--white);
-      border: 1px solid var(--rule);
-      border-radius: 14px;
-      padding: 24px 28px;
-      display: flex; align-items: flex-start; gap: 18px;
-      transition: box-shadow 0.2s, transform 0.2s;
-    }
-    .hero-value-card:hover { box-shadow: 0 8px 32px rgba(28,58,46,0.08); transform: translateY(-2px); }
-    .hero-value-card:nth-child(2) { margin-left: 32px; }
-    .hero-value-card:nth-child(3) { margin-left: 16px; }
-    .hvc-icon {
-      width: 44px; height: 44px; border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem; flex-shrink: 0;
-    }
-    .hvc-icon.rose  { background: #FAE8E3; }
-    .hvc-icon.sage  { background: #DDE9E1; }
-    .hvc-icon.sand  { background: #EDE7DF; }
-    .hvc-body {}
-    .hvc-label {
-      font-size: 0.7rem; font-weight: 600;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--light); margin-bottom: 4px;
-    }
-    .hvc-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1rem; font-weight: 700;
-      color: var(--forest); margin-bottom: 4px;
-    }
-    .hvc-desc {
-      font-size: 0.82rem; color: var(--mid); line-height: 1.5;
-    }
+/* ---------- sections: editorial label column ---------- */
+section{padding-top:72px;padding-bottom:16px}
+@media(min-width:980px){
+  section{padding-top:104px}
+  .sec-grid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:64px}
+  .sec-label{position:sticky;top:110px;align-self:start}
+}
+.sec-label{margin-bottom:30px}
+.sec-num{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--teal)}
+.sec-num::after{content:"";display:block;width:44px;height:3px;background:var(--amber);margin-top:10px}
+.sec-kicker{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin:14px 0 0}
+.sec-head{max-width:76ch;margin-bottom:40px}
+.sec-head h2{font-weight:850;font-size:clamp(1.95rem,4.6vw,3.1rem);line-height:1.05;letter-spacing:-.028em;margin:0 0 16px;color:var(--navy)}
+.sec-head h2 .serif-i{color:var(--teal);letter-spacing:-.01em}
+.sec-head p{color:var(--muted);margin:0;font-size:1.04rem;max-width:64ch}
 
-    /* ── STATS STRIP ──────────────────────────────────── */
-    .stats-strip {
-      background: var(--forest);
-      padding: 52px 64px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0;
-    }
-    .stat-item {
-      text-align: center;
-      padding: 0 24px;
-      border-right: 1px solid rgba(255,255,255,0.1);
-    }
-    .stat-item:last-child { border-right: none; }
-    .stat-number {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.8rem; font-weight: 700;
-      color: var(--rose-lt); line-height: 1;
-      margin-bottom: 8px;
-    }
-    .stat-label {
-      font-size: 0.75rem; font-weight: 400;
-      color: rgba(247,243,238,0.55);
-      letter-spacing: 0.06em; line-height: 1.5;
-    }
+/* ---------- expertise: ruled rows ---------- */
+.exp-list{border-top:2px solid var(--navy)}
+.exp{display:grid;gap:8px;padding:28px 6px;border-bottom:1px solid var(--line);transition:background .25s,padding-left .25s var(--ease)}
+.exp:hover{background:var(--teal-tint);padding-left:16px}
+@media(min-width:820px){.exp{grid-template-columns:64px minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}}
+.exp .num{font-family:"IBM Plex Mono",monospace;color:var(--teal);font-size:14px;font-weight:600;padding-top:4px}
+.exp h3{margin:0;font-size:1.28rem;font-weight:800;letter-spacing:-.015em;line-height:1.25}
+.exp p{margin:0 0 14px;color:var(--muted);font-size:.96rem}
+.tags{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0;padding:0}
+.tags li{font-size:12.5px;font-weight:600;background:var(--white);border:1px solid var(--line-strong);color:var(--muted);padding:4px 11px}
+.exp:hover .tags li{border-color:var(--teal);color:var(--teal)}
 
-    /* ── GENERIC SECTION WRAP ─────────────────────────── */
-    section { padding: 100px 64px; }
-    .section-label {
-      font-size: 0.72rem; font-weight: 600;
-      letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--rose); margin-bottom: 12px;
-    }
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.9rem, 3vw, 2.6rem);
-      font-weight: 700; color: var(--forest);
-      margin-bottom: 16px; line-height: 1.2;
-    }
-    .section-sub {
-      font-size: 1rem; font-weight: 300;
-      color: var(--mid); line-height: 1.75;
-      max-width: 560px; margin-bottom: 64px;
-    }
+/* ---------- work ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.filters button{min-height:42px;padding:9px 18px;border:1.5px solid var(--line-strong);background:var(--white);color:var(--muted);font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:all .18s}
+.filters button:hover{color:var(--teal);border-color:var(--teal)}
+.filters button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--white);box-shadow:3px 3px 0 var(--champagne)}
+#filter-status{color:var(--faint);font-size:13.5px;margin:10px 0 22px;font-family:"IBM Plex Mono",monospace}
+.work-grid{display:grid;gap:22px}
+@media(min-width:860px){.work-grid{grid-template-columns:repeat(2,1fr)}.card.featured{grid-column:span 2}}
+.card{background:var(--white);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.card:hover{transform:translateY(-6px);border-color:var(--teal);box-shadow:0 26px 44px -22px rgba(28,46,74,.4)}
+.card[hidden]{display:none}
+.card-visual{height:128px;position:relative;overflow:hidden;flex:none}
+@media(min-width:860px){.card.featured .card-visual{height:168px}}
+.card-visual .art{position:absolute;inset:0;transition:transform .6s var(--ease)}
+.card:hover .card-visual .art{transform:scale(1.07)}
+.art-navy{background:linear-gradient(120deg,var(--navy) 55%,var(--teal))}
+.art-teal{background:linear-gradient(120deg,var(--teal) 50%,var(--navy))}
+.art-gold{background:linear-gradient(120deg,var(--champagne),var(--amber))}
+.art::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.09) 0 2px,transparent 2px 22px)}
+.art .ghost-num{position:absolute;right:14px;bottom:-18px;font-size:96px;font-weight:900;letter-spacing:-.04em;color:rgba(255,255,255,.16);line-height:1}
+.art-gold .ghost-num{color:rgba(28,46,74,.18)}
+.card-visual .cat{position:absolute;left:22px;top:20px;z-index:1;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--white);background:rgba(28,46,74,.55);padding:5px 10px;backdrop-filter:blur(4px)}
+.art-gold + .cat{background:rgba(28,46,74,.75)}
+.card-visual .result{position:absolute;left:22px;bottom:16px;z-index:1;color:var(--white)}
+.card-visual .result b{font-size:2rem;font-weight:900;letter-spacing:-.03em;line-height:1;display:block}
+.card-visual .result span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;opacity:.85}
+.card-body{padding:26px 26px 24px;display:flex;flex-direction:column;flex:1}
+.card h3{margin:0 0 10px;font-size:1.3rem;font-weight:800;letter-spacing:-.018em;line-height:1.28}
+.card-body>p{margin:0 0 18px;color:var(--muted);font-size:.97rem}
+.card .tags{margin-top:auto}
+.card details{margin-top:18px;border-top:1px solid var(--line);padding-top:4px}
+.card summary{cursor:pointer;font-weight:800;font-size:14.5px;color:var(--teal);min-height:42px;display:flex;align-items:center;gap:8px;list-style:none}
+.card summary::-webkit-details-marker{display:none}
+.card summary::after{content:"+";font-size:20px;line-height:1;margin-left:auto;color:var(--amber);font-weight:900;transition:transform .25s}
+.card details[open] summary::after{transform:rotate(45deg)}
+.card summary:hover{color:var(--navy)}
+.case{padding:6px 0 10px;display:grid;gap:14px}
+@media(min-width:860px){.card.featured .case{grid-template-columns:repeat(3,1fr);gap:26px}}
+.case div{border-top:2px solid var(--gold-tint);padding-top:10px}
+.case h4{margin:0 0 4px;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--teal)}
+.case p{margin:0;font-size:.94rem;color:var(--muted)}
+.case p strong{color:var(--navy)}
+.work-note{color:var(--faint);font-size:13.5px;margin:22px 0 0;max-width:72ch}
 
-    /* ── INDUSTRIES / IMPACT ──────────────────────────── */
-    #impact { background: var(--sand); }
-    .impact-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-    .impact-card {
-      background: var(--white);
-      border: 1px solid var(--rule);
-      border-radius: 16px;
-      padding: 36px 32px;
-      position: relative; overflow: hidden;
-      transition: box-shadow 0.25s, transform 0.2s;
-    }
-    .impact-card::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0;
-      height: 3px;
-    }
-    .impact-card.rose::before  { background: var(--rose); }
-    .impact-card.sage::before  { background: var(--sage); }
-    .impact-card.forest::before { background: var(--forest); }
-    .impact-card:hover { box-shadow: 0 12px 40px rgba(28,58,46,0.1); transform: translateY(-3px); }
+/* ---------- sectors ---------- */
+.sectors{border-top:2px solid var(--navy)}
+.sector{display:grid;gap:6px;padding:24px 6px;border-bottom:1px solid var(--line);transition:background .25s,padding-left .25s var(--ease)}
+.sector:hover{background:var(--gold-tint);padding-left:16px}
+@media(min-width:820px){.sector{grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr) auto;gap:32px;align-items:baseline}}
+.sector h3{margin:0;font-size:1.12rem;font-weight:800;letter-spacing:-.01em}
+.sector p{margin:0;color:var(--muted);font-size:.95rem}
+.sector .fig{font-weight:900;font-size:1.35rem;color:var(--teal);letter-spacing:-.02em;white-space:nowrap}
+.sector .fig small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);text-align:right}
 
-    .ic-sector {
-      font-size: 0.7rem; font-weight: 600;
-      letter-spacing: 0.16em; text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-    .ic-sector.rose   { color: var(--rose); }
-    .ic-sector.sage   { color: var(--sage); }
-    .ic-sector.forest { color: var(--forest); }
+/* ---------- tools ---------- */
+.tools{display:grid;gap:0;border-top:2px solid var(--navy)}
+@media(min-width:860px){.tools{grid-template-columns:repeat(2,1fr)}}
+.tool-group{padding:26px 6px;border-bottom:1px solid var(--line)}
+@media(min-width:860px){.tool-group:nth-child(odd){padding-right:36px;border-right:1px solid var(--line)}.tool-group:nth-child(even){padding-left:36px}}
+.tool-group h3{margin:0 0 16px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+.tool-group .tags li{font-size:13.5px;padding:7px 14px;color:var(--navy);font-weight:600;transition:all .18s}
+.tool-group .tags li:hover{background:var(--navy);color:var(--champagne);border-color:var(--navy);transform:translateY(-2px)}
 
-    .ic-headline {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.15rem; font-weight: 700;
-      color: var(--forest); line-height: 1.35;
-      margin-bottom: 16px;
-    }
-    .ic-body {
-      font-size: 0.85rem; color: var(--mid);
-      line-height: 1.7; margin-bottom: 24px;
-    }
-    .ic-metrics {
-      display: flex; flex-wrap: wrap; gap: 10px;
-      border-top: 1px solid var(--rule);
-      padding-top: 20px;
-    }
-    .ic-metric {
-      background: var(--sand);
-      border-radius: 6px; padding: 6px 12px;
-      font-size: 0.78rem; font-weight: 600;
-      color: var(--forest);
-    }
+/* ---------- timeline ---------- */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--teal),var(--champagne),var(--line))}
+@media(min-width:860px){.timeline::before{left:188px}}
+.timeline li{position:relative;padding:0 0 30px 34px}
+@media(min-width:860px){.timeline li{display:grid;grid-template-columns:158px minmax(0,1fr);gap:62px;padding-left:0}}
+.timeline li::before{content:"";position:absolute;left:0;top:6px;width:10px;height:10px;background:var(--onyx);border:3px solid var(--amber);border-radius:50%;z-index:1}
+@media(min-width:860px){.timeline li::before{left:182px}}
+.t-when{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--teal);font-weight:600;padding-top:2px}
+@media(min-width:860px){.t-when{text-align:right}}
+.t-body h3{margin:2px 0 3px;font-size:1.13rem;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+.t-body .org{color:var(--muted);font-weight:600;font-size:.95rem;margin:0 0 7px}
+.t-body p{margin:0;color:var(--muted);font-size:.95rem;max-width:68ch}
+.badge{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--champagne);color:#8a6d14;background:var(--gold-tint);padding:2px 9px;margin-left:9px;vertical-align:2px}
 
-    /* ── EXPERTISE / SERVICES ─────────────────────────── */
-    #expertise { background: var(--sand2); }
-    .expertise-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-    .expertise-card {
-      background: var(--white);
-      border: 1px solid var(--rule);
-      border-radius: 14px;
-      padding: 32px 36px;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 20px;
-      align-items: start;
-      transition: box-shadow 0.2s, transform 0.2s;
-    }
-    .expertise-card:hover { box-shadow: 0 8px 28px rgba(28,58,46,0.08); transform: translateY(-2px); }
-    .exp-num {
-      font-family: 'Playfair Display', serif;
-      font-size: 2rem; font-weight: 700;
-      color: var(--rose-lt); line-height: 1;
-      padding-top: 4px;
-    }
-    .exp-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.05rem; font-weight: 700;
-      color: var(--forest); margin-bottom: 10px;
-    }
-    .exp-body {
-      font-size: 0.85rem; color: var(--mid);
-      line-height: 1.7;
-    }
-    .exp-tags {
-      display: flex; flex-wrap: wrap; gap: 6px;
-      margin-top: 14px;
-    }
-    .exp-tag {
-      font-size: 0.7rem; font-weight: 500;
-      background: var(--sand); color: var(--sage);
-      border-radius: 4px; padding: 3px 9px;
-      letter-spacing: 0.04em;
-    }
+/* ---------- education + nova ---------- */
+.edu{display:grid;gap:22px}
+@media(min-width:860px){.edu{grid-template-columns:1.15fr .85fr}.edu-card.offset{margin-top:44px}}
+.edu-card{padding:34px 30px;position:relative;overflow:hidden;color:var(--white)}
+.edu-navy{background:var(--navy);box-shadow:12px 12px 0 var(--champagne)}
+.edu-teal{background:var(--teal);box-shadow:12px 12px 0 var(--navy)}
+.edu-card::after{content:"";position:absolute;right:-52px;top:-52px;width:168px;height:168px;border-radius:50%;border:1px solid rgba(212,175,55,.55)}
+.edu-card .k{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--champagne);margin:0 0 12px}
+.edu-card h3{font-size:clamp(1.5rem,3vw,2rem);font-weight:850;letter-spacing:-.02em;margin:0 0 10px;line-height:1.18}
+.edu-card p{margin:0;color:#c3d0e4;font-size:.96rem;max-width:46ch}
+.edu-teal p{color:#cfe4e7}
+.medal{display:inline-block;margin-top:18px;background:var(--amber);color:var(--navy);font-weight:900;font-size:13px;letter-spacing:.04em;padding:7px 15px}
+.nova{margin-top:56px;background:var(--gold-tint);border:1px solid var(--champagne);padding:32px 28px;display:grid;gap:16px}
+@media(min-width:860px){.nova{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:34px;padding:38px 42px}}
+.nova .knight{font-size:58px;line-height:1;color:var(--navy);font-family:"Newsreader",serif}
+.nova h2{font-size:1.32rem;font-weight:850;letter-spacing:-.015em;margin:0 0 7px}
+.nova p{margin:0;color:var(--muted);font-size:.97rem;max-width:64ch}
+.nova .handle{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--teal);font-size:14px;word-break:break-all;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.nova .handle:hover{color:var(--navy)}
+.card-link{display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:6px 0;font-weight:800;font-size:14.5px;color:var(--teal);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.card-link:hover{color:var(--navy)}
+.card-link svg{width:16px;height:16px;flex:none}
 
-    /* ── PORTFOLIO ────────────────────────────────────── */
-    #portfolio { background: var(--sand); }
-    .portfolio-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-    .portfolio-card {
-      background: var(--white);
-      border: 1px solid var(--rule);
-      border-radius: 14px; overflow: hidden;
-      transition: box-shadow 0.2s, transform 0.2s;
-    }
-    .portfolio-card:hover { box-shadow: 0 10px 36px rgba(28,58,46,0.1); transform: translateY(-3px); }
-    .pc-thumb {
-      height: 160px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 2.4rem;
-    }
-    .pc-thumb.rose-bg  { background: #FAE8E3; }
-    .pc-thumb.sage-bg  { background: #DDE9E1; }
-    .pc-thumb.sand-bg  { background: #EDE7DF; }
-    .pc-body { padding: 22px 24px 26px; }
-    .pc-tag {
-      font-size: 0.68rem; font-weight: 600;
-      letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--rose); margin-bottom: 8px;
-    }
-    .pc-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 0.98rem; font-weight: 700;
-      color: var(--forest); margin-bottom: 8px; line-height: 1.3;
-    }
-    .pc-desc { font-size: 0.82rem; color: var(--mid); line-height: 1.6; }
-    .pc-badge {
-      display: inline-block; margin-top: 14px;
-      font-size: 0.68rem; font-weight: 600;
-      color: var(--light); background: var(--sand);
-      border-radius: 4px; padding: 3px 10px;
-      letter-spacing: 0.08em; text-transform: uppercase;
-    }
+/* ---------- contact + footer ---------- */
+.contact{margin:88px 0 0;background:var(--navy);color:var(--white);padding:48px 28px;position:relative;overflow:hidden}
+@media(min-width:860px){.contact{padding:72px 64px}}
+.contact::before{content:"♞";position:absolute;right:2%;bottom:-14%;font-size:clamp(11rem,24vw,19rem);line-height:1;color:rgba(212,175,55,.13);font-family:"Newsreader",serif;pointer-events:none}
+.contact .k{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--champagne);margin:0 0 18px}
+.contact h2{font-weight:850;font-size:clamp(2rem,5.4vw,3.4rem);letter-spacing:-.028em;line-height:1.08;margin:0 0 18px;max-width:19ch;position:relative}
+.contact h2 .serif-i{color:var(--champagne)}
+.contact p{color:#c3d0e4;max-width:60ch;margin:0 0 32px;position:relative}
+.contact-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;position:relative}
+.copy-note{font-size:13.5px;color:var(--champagne);min-height:20px;margin:16px 0 0;font-weight:700}
+footer{padding:44px 0 52px;display:grid;gap:26px}
+@media(min-width:860px){footer{grid-template-columns:1.4fr 1fr 1fr;align-items:start}}
+footer .f-brand{font-weight:900;letter-spacing:-.01em;font-size:1.05rem}
+footer .f-brand span{color:var(--teal)}
+footer p{margin:8px 0 0;color:var(--faint);font-size:13.5px;max-width:38ch}
+footer h3{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+footer a{color:var(--muted);font-weight:600;font-size:14.5px;text-decoration:none;padding:5px 0;display:inline-block}
+footer a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.f-bottom{border-top:1px solid var(--line);padding:20px 0 8px;color:var(--faint);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
 
-    /* ── CONTACT ──────────────────────────────────────── */
-    #contact {
-      background: var(--forest);
-      text-align: center;
-    }
-    #contact .section-label { color: var(--rose-lt); }
-    #contact .section-title { color: var(--sand); margin-bottom: 16px; }
-    #contact .section-sub   { color: rgba(247,243,238,0.6); margin: 0 auto 48px; }
-
-    .contact-ctas { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
-    .btn-light {
-      background: var(--sand); color: var(--forest);
-      font-family: 'DM Sans', sans-serif;
-      font-weight: 600; font-size: 0.88rem;
-      padding: 14px 36px; border-radius: 40px;
-      text-decoration: none; letter-spacing: 0.02em;
-      transition: background 0.2s, transform 0.15s;
-    }
-    .btn-light:hover { background: var(--white); transform: translateY(-1px); }
-    .btn-ghost-lt {
-      background: transparent;
-      border: 1.5px solid rgba(247,243,238,0.3);
-      color: rgba(247,243,238,0.75);
-      font-family: 'DM Sans', sans-serif;
-      font-weight: 500; font-size: 0.88rem;
-      padding: 14px 36px; border-radius: 40px;
-      text-decoration: none; letter-spacing: 0.02em;
-      transition: border-color 0.2s, color 0.2s, transform 0.15s;
-    }
-    .btn-ghost-lt:hover { border-color: var(--sand); color: var(--sand); transform: translateY(-1px); }
-
-    /* ── FOOTER ───────────────────────────────────────── */
-    footer {
-      background: #152E23;
-      padding: 24px 64px;
-      display: flex; align-items: center; justify-content: space-between;
-      border-top: 1px solid rgba(255,255,255,0.07);
-    }
-    footer p { font-size: 0.77rem; color: rgba(247,243,238,0.35); }
-    .footer-logo {
-      font-family: 'Playfair Display', serif;
-      font-weight: 700; font-size: 0.95rem;
-      color: var(--rose-lt);
-    }
-
-    /* ── FADE IN ──────────────────────────────────────── */
-    .fade-up {
-      opacity: 0; transform: translateY(22px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-    .fade-up.visible { opacity: 1; transform: translateY(0); }
-
-    /* ── RESPONSIVE ───────────────────────────────────── */
-    @media (max-width: 900px) {
-      nav { padding: 16px 24px; }
-      .nav-links { display: none; }
-      .hero { grid-template-columns: 1fr; padding: 110px 24px 60px; gap: 48px; }
-      .hero-right .hero-value-card:nth-child(2),
-      .hero-right .hero-value-card:nth-child(3) { margin-left: 0; }
-      .stats-strip { grid-template-columns: repeat(2,1fr); padding: 40px 24px; gap: 32px; }
-      .stat-item { border-right: none; }
-      section { padding: 64px 24px; }
-      .impact-grid,
-      .portfolio-grid { grid-template-columns: 1fr; }
-      .expertise-grid { grid-template-columns: 1fr; }
-      footer { flex-direction: column; gap: 10px; padding: 20px 24px; text-align: center; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .fade-up { opacity: 1; transform: none; transition: none; }
-    }
-  </style>
+/* ---------- scroll reveal (JS-gated; content visible without JS) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  /* Only "armed" elements (just below the fold, about to animate in) start
+     hidden. Everything deeper stays visible until the reader approaches,
+     so no jump, capture or stalled observer can blank out content. */
+  .js .reveal.armed{opacity:0;transform:translateY(30px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+  @media(min-width:700px){
+    .js .reveal.armed.from-left{transform:translateX(-36px)}
+    .js .reveal.armed.from-right{transform:translateX(36px)}
+  }
+  .js .reveal.armed.in{opacity:1;transform:none}
+  .js .reveal.instant{transition:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .marquee-track{flex-wrap:wrap;width:auto}
+}
+@media print{
+  .nav,.filters,.hero-ctas,.contact-actions,#progress,.marquee{display:none}
+  .js .reveal{opacity:1;transform:none}
+  section{padding-top:30px}
+}
+</style>
 </head>
 <body>
+<div id="progress" aria-hidden="true"></div>
 
-  <!-- NAV -->
-  <nav>
-    <a href="#" class="nav-logo">Subitchaka<span>.</span></a>
-    <ul class="nav-links">
-      <li><a href="#impact">Industries</a></li>
-      <li><a href="#expertise">Expertise</a></li>
-      <li><a href="#portfolio">Work</a></li>
-      <li><a href="#contact" class="nav-cta">Work With Me</a></li>
-    </ul>
-  </nav>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Subitchaka Nagasundaram, back to top">
+      <span class="brand-mark" aria-hidden="true">SN</span>
+      <span class="brand-name">Subitchaka Nagasundaram<small>Marketing Operations &amp; Growth</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Portfolio sections">
+      <a href="#expertise" data-nav="expertise">Expertise</a>
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#experience" data-nav="experience">Experience</a>
+      <a href="#education" data-nav="education">Education</a>
+      <a class="cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
+<main id="top">
   <!-- HERO -->
-  <header class="hero">
-    <div class="hero-left">
-      <p class="hero-eyebrow">
-        <span class="hero-eyebrow-dot"></span>
-        Senior Digital Growth Consultant · Remote · Canada
-      </p>
-      <h1>Brands grow when strategy meets <em>precision</em>.</h1>
-      <p class="hero-sub">
-        I partner with E-Commerce, Fintech, and B2B brands to build acquisition engines, 
-        automate growth systems, and turn media spend into measurable revenue — not just impressions.
-      </p>
-      <div class="hero-actions">
-        <a href="#impact" class="btn-primary">See My Impact</a>
-        <a href="#contact" class="btn-ghost">Work Together</a>
-      </div>
-    </div>
-
-    <div class="hero-right">
-      <div class="hero-value-card">
-        <div class="hvc-icon rose">📈</div>
-        <div class="hvc-body">
-          <div class="hvc-label">Revenue Growth</div>
-          <div class="hvc-title">Full-Funnel Acquisition Strategy</div>
-          <div class="hvc-desc">From first click to closed sale — paid media, SEO, and CRO working as one system.</div>
+  <div class="hero" id="hero">
+    <div class="hero-ghost" id="hero-ghost" aria-hidden="true">♞</div>
+    <div class="hero-ring" id="hero-ring" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div>
+        <span class="avail"><span class="dot" aria-hidden="true"></span>Available immediately · Remote across Canada</span>
+        <h1><span class="name-line">Subitchaka</span> <span class="name-line line2">Nagasundaram</span><span class="gold-rule" aria-hidden="true"></span></h1>
+        <p class="pronounce">soo-bee-CHAA-kaa naa-ga-SOON-da-ram · she/her</p>
+        <p class="role">Marketing Operations, Lifecycle &amp; <em>Performance Marketing</em> Specialist</p>
+        <p class="lede">I build the systems behind growth: <strong>CRM workflows, lifecycle journeys, lead scoring, campaign execution and reporting</strong>, then stay accountable to the numbers. Hands-on across HubSpot, Salesforce Pardot, Klaviyo and n8n, with performance and SEO/GEO/AEO experience across fintech, B2B SaaS, e-commerce and healthcare.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-navy" href="#work">View selected work
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-line" href="mailto:subis.na@gmail.com?subject=Marketing%20Operations%20opportunity%20for%20Subitchaka%20Nagasundaram">Email Subi</a>
+          <a class="btn btn-line" href="https://www.linkedin.com/in/subitchaka-n-318394120" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
-      <div class="hero-value-card">
-        <div class="hvc-icon sage">⚙️</div>
-        <div class="hvc-body">
-          <div class="hvc-label">Automation & Efficiency</div>
-          <div class="hvc-title">Marketing Systems That Scale</div>
-          <div class="hvc-desc">n8n workflows, lifecycle CRM, and automated reporting that remove bottlenecks and compound results.</div>
-        </div>
-      </div>
-      <div class="hero-value-card">
-        <div class="hvc-icon sand">🎯</div>
-        <div class="hvc-body">
-          <div class="hvc-label">Data & Attribution</div>
-          <div class="hvc-title">Decisions Backed by Real Numbers</div>
-          <div class="hvc-desc">GA4, Looker Studio, and attribution models that show exactly what's driving revenue.</div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- STATS STRIP -->
-  <div class="stats-strip">
-    <div class="stat-item">
-      <div class="stat-number" data-target="130" data-suffix="%">0%</div>
-      <div class="stat-label">ROI Growth Delivered<br/>Fintech Platform</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number" data-target="300" data-prefix="$" data-suffix="K+">$0K+</div>
-      <div class="stat-label">Monthly Ad Budget<br/>Under Management</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number" data-target="65" data-suffix="%">0%</div>
-      <div class="stat-label">Email Open Rate<br/>Lifecycle Campaigns</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number" data-target="10" data-suffix="+">0+</div>
-      <div class="stat-label">Years Driving<br/>Digital Growth</div>
+      <aside class="hero-facts" id="hero-facts" aria-label="Availability and location">
+        <h2>At a glance</h2>
+        <dl>
+          <div><dt>Based in</dt><dd>Brampton, Ontario</dd></div>
+          <div><dt>Work authorization</dt><dd>Canadian Permanent Resident</dd></div>
+          <div><dt>Sponsorship</dt><dd>Not required</dd></div>
+          <div><dt>Seeking</dt><dd>Full-time · Remote Canada</dd></div>
+          <div><dt>Availability</dt><dd>Immediately</dd></div>
+          <div><dt>Focus</dt><dd>MarOps · Lifecycle · Performance · SEO/GEO/AEO</dd></div>
+        </dl>
+      </aside>
     </div>
   </div>
 
-  <!-- INDUSTRIES / IMPACT -->
-  <section id="impact">
-    <p class="section-label fade-up">Industries Served</p>
-    <h2 class="section-title fade-up">Sectors I've Moved the Needle In</h2>
-    <p class="section-sub fade-up">
-      Every industry has a different growth constraint. I've worked inside six of them — 
-      and know exactly which levers to pull in each.
-    </p>
-    <div class="impact-grid">
+  <!-- METRICS -->
+  <div class="metrics" aria-label="Selected results">
+    <div class="wrap metrics-grid">
+      <div class="metric"><b><span data-count="130">130</span><span class="suffix">%</span></b><p>ROI growth delivered for a B2B fintech payments platform</p></div>
+      <div class="metric"><b><span data-count="65">65</span><span class="suffix">%</span></b><p>Email open rate on segmented Pardot nurture journeys</p></div>
+      <div class="metric"><b><span data-count="40">40</span><span class="suffix">%</span></b><p>Organic traffic growth in 12 months through technical SEO</p></div>
+      <div class="metric"><b><span data-count="120">120</span><span class="suffix">%</span></b><p>ROI growth in the first cycle for a UAE gold-saving app launch</p></div>
+    </div>
+  </div>
 
-      <div class="impact-card rose fade-up">
-        <div class="ic-sector rose">E-Commerce & Retail</div>
-        <div class="ic-headline">Turning product catalogues into consistent revenue streams</div>
-        <div class="ic-body">
-          For multi-brand retail operations, I build Google Shopping infrastructure, 
-          optimise product feeds, and run Meta and TikTok acquisition campaigns 
-          calibrated to ROAS — not vanity metrics. I've managed high-SKU environments 
-          where inventory and campaign strategy must move together.
+  <!-- TOOLS MARQUEE -->
+  <div class="marquee" aria-label="Tools: HubSpot, Salesforce Pardot, Klaviyo, n8n, Google Ads, Meta Ads, LinkedIn Ads, TikTok Ads, GA4, Looker Studio, Shopify, SEMrush">
+    <div class="marquee-track" id="marquee-track" aria-hidden="true">
+      <span>HubSpot <i>◆</i> Salesforce Pardot <i>◆</i> Klaviyo <i>◆</i> n8n <i>◆</i> Google Ads <i>◆</i> Meta Ads <i>◆</i> LinkedIn Ads <i>◆</i> TikTok Ads <i>◆</i> GA4 <i>◆</i> Looker Studio <i>◆</i> Shopify <i>◆</i> SEMrush <i>◆</i></span>
+    </div>
+  </div>
+
+  <!-- 01 EXPERTISE -->
+  <section id="expertise" class="wrap">
+    <div class="sec-grid">
+      <div class="sec-label reveal from-left"><div class="sec-num">01 / 06</div><p class="sec-kicker">Expertise</p></div>
+      <div>
+        <div class="sec-head reveal">
+          <h2>End-to-end marketing operations, <span class="serif-i">not just campaigns</span></h2>
+          <p>Growth problems are rarely one thing. I work across the full system (capture, nurture, convert, measure), so each part compounds the others.</p>
         </div>
-        <div class="ic-metrics">
-          <span class="ic-metric">Google Shopping</span>
-          <span class="ic-metric">Meta & TikTok Ads</span>
-          <span class="ic-metric">ROAS Optimisation</span>
-          <span class="ic-metric">Feed Management</span>
+        <div class="exp-list">
+          <article class="exp reveal"><span class="num">01</span><h3>Marketing Operations &amp; CRM</h3>
+            <div><p>CRM architecture, lead scoring and routing, segmentation, data hygiene and the handoffs between marketing and sales that keep pipeline moving.</p>
+            <ul class="tags"><li>HubSpot</li><li>Salesforce</li><li>Lead scoring</li><li>Segmentation</li></ul></div></article>
+          <article class="exp reveal"><span class="num">02</span><h3>Lifecycle &amp; Email Marketing</h3>
+            <div><p>Onboarding, nurture, re-engagement and retention journeys written for where each segment actually is in the buying process, not one-size blasts.</p>
+            <ul class="tags"><li>Pardot</li><li>Klaviyo</li><li>Mailchimp</li><li>A/B testing</li></ul></div></article>
+          <article class="exp reveal"><span class="num">03</span><h3>Automation &amp; AI Workflows</h3>
+            <div><p>n8n pipelines and AI-assisted workflows that connect inventory, CRM, ads and email, removing manual work and the errors that come with it.</p>
+            <ul class="tags"><li>n8n</li><li>APIs &amp; webhooks</li><li>AI workflows</li><li>Python logic</li></ul></div></article>
+          <article class="exp reveal"><span class="num">04</span><h3>Performance Marketing</h3>
+            <div><p>Cross-channel paid strategy and hands-on execution judged on ROAS, CAC and revenue outcomes, not click-through rates.</p>
+            <ul class="tags"><li>Google Ads</li><li>Meta Ads</li><li>LinkedIn Ads</li><li>TikTok Ads</li></ul></div></article>
+          <article class="exp reveal"><span class="num">05</span><h3>SEO, GEO &amp; AEO</h3>
+            <div><p>Technical SEO architecture and search-intent mapping, extended to generative and answer-engine visibility so brands get found and recommended by AI.</p>
+            <ul class="tags"><li>Technical SEO</li><li>GEO / AEO</li><li>SEMrush</li><li>Content strategy</li></ul></div></article>
+          <article class="exp reveal"><span class="num">06</span><h3>Analytics &amp; Attribution</h3>
+            <div><p>GA4, GTM and dashboard setups that track the full customer journey, so budget decisions are backed by evidence, not intuition.</p>
+            <ul class="tags"><li>GA4 &amp; GTM</li><li>Looker Studio</li><li>Power BI</li><li>Attribution</li></ul></div></article>
         </div>
       </div>
-
-      <div class="impact-card sage fade-up">
-        <div class="ic-sector sage">Fintech & B2B Payments</div>
-        <div class="ic-headline">Accelerating digital transactions and partner acquisition</div>
-        <div class="ic-body">
-          In regulated, trust-dependent fintech environments, growth requires precision 
-          targeting and airtight lifecycle strategy. I delivered 130% ROI growth for a 
-          B2B payments platform by combining LinkedIn acquisition, Pardot nurture sequences, 
-          and co-branded campaigns with institutional partners.
-        </div>
-        <div class="ic-metrics">
-          <span class="ic-metric">130% ROI Growth</span>
-          <span class="ic-metric">Salesforce Pardot</span>
-          <span class="ic-metric">LinkedIn Ads</span>
-          <span class="ic-metric">B2B Lead Gen</span>
-        </div>
-      </div>
-
-      <div class="impact-card forest fade-up">
-        <div class="ic-sector forest">B2B SaaS & Tech</div>
-        <div class="ic-headline">Building demand generation engines for long sales cycles</div>
-        <div class="ic-body">
-          SaaS growth lives or dies in the middle of the funnel. I've built demand gen 
-          programmes that generated 500+ qualified leads per month, designed ABM-adjacent 
-          campaigns for enterprise targets, and built reporting frameworks that attribute 
-          revenue back to the channel and creative that actually worked.
-        </div>
-        <div class="ic-metrics">
-          <span class="ic-metric">500+ Leads/Month</span>
-          <span class="ic-metric">HubSpot CRM</span>
-          <span class="ic-metric">Demand Gen</span>
-          <span class="ic-metric">Pipeline Attribution</span>
-        </div>
-      </div>
-
-      <div class="impact-card sage fade-up">
-        <div class="ic-sector sage">Healthcare & Wellness</div>
-        <div class="ic-headline">Growing patient-facing brands with sensitivity and precision</div>
-        <div class="ic-body">
-          Healthcare marketing demands compliance awareness, empathetic messaging, 
-          and careful audience segmentation. I've driven digital engagement growth 
-          across hospital groups and wellness brands — building campaigns that convert 
-          without cutting corners on trust.
-        </div>
-        <div class="ic-metrics">
-          <span class="ic-metric">Google Ads</span>
-          <span class="ic-metric">30% Engagement Growth</span>
-          <span class="ic-metric">Audience Segmentation</span>
-        </div>
-      </div>
-
-      <div class="impact-card rose fade-up">
-        <div class="ic-sector rose">Non-Profit & Social Impact</div>
-        <div class="ic-headline">Maximum reach from minimal budgets</div>
-        <div class="ic-body">
-          Managed a $40K/month Google Ads Grant for a non-profit — achieving a 70% 
-          CTR improvement through disciplined keyword strategy. Also scaled 
-          e-commerce operations across Amazon, Shopify, and Etsy for artisan product 
-          lines, turning community storytelling into consistent sales.
-        </div>
-        <div class="ic-metrics">
-          <span class="ic-metric">70% CTR Improvement</span>
-          <span class="ic-metric">Google Grants</span>
-          <span class="ic-metric">Shopify & Etsy</span>
-        </div>
-      </div>
-
-      <div class="impact-card forest fade-up">
-        <div class="ic-sector forest">Fintech & Mobile Apps</div>
-        <div class="ic-headline">Launch-stage acquisition for emerging financial products</div>
-        <div class="ic-body">
-          At the product launch stage, every dollar must work harder. For a UAE-based 
-          gold-saving app, I architected the full acquisition strategy from zero — 
-          building channel infrastructure, tracking, and campaign frameworks that 
-          delivered 120% ROI growth in the first cycle.
-        </div>
-        <div class="ic-metrics">
-          <span class="ic-metric">120% ROI Growth</span>
-          <span class="ic-metric">App Acquisition</span>
-          <span class="ic-metric">Firebase & GA4</span>
-        </div>
-      </div>
-
     </div>
   </section>
 
-  <!-- EXPERTISE -->
-  <section id="expertise">
-    <p class="section-label fade-up">What I Do</p>
-    <h2 class="section-title fade-up">Areas of Expertise</h2>
-    <p class="section-sub fade-up">Four disciplines, practised together — because growth problems are rarely just one thing.</p>
-    <div class="expertise-grid">
-
-      <div class="expertise-card fade-up">
-        <div class="exp-num">01</div>
-        <div>
-          <div class="exp-title">Paid Media & Performance Advertising</div>
-          <div class="exp-body">Cross-channel campaign strategy and hands-on execution across Google, Meta, TikTok, LinkedIn, Snapchat, and Amazon. I manage $300K+ monthly budgets with a focus on ROAS, CAC, and real revenue outcomes — not click-through rates.</div>
-          <div class="exp-tags">
-            <span class="exp-tag">Google Search & Shopping</span>
-            <span class="exp-tag">Meta Ads</span>
-            <span class="exp-tag">TikTok Ads</span>
-            <span class="exp-tag">LinkedIn Ads</span>
-            <span class="exp-tag">Programmatic</span>
-          </div>
+  <!-- 02 WORK -->
+  <section id="work" class="wrap">
+    <div class="sec-grid">
+      <div class="sec-label reveal from-left"><div class="sec-num">02 / 06</div><p class="sec-kicker">Selected work</p></div>
+      <div>
+        <div class="sec-head reveal">
+          <h2>Projects &amp; <span class="serif-i">case studies</span></h2>
+          <p>Every project below states the situation, what I personally did, and the result. Open any card for the full story.</p>
         </div>
-      </div>
-
-      <div class="expertise-card fade-up">
-        <div class="exp-num">02</div>
-        <div>
-          <div class="exp-title">Marketing Automation & CRM</div>
-          <div class="exp-body">I build lifecycle systems that work while you sleep — n8n workflows, Pardot nurture journeys, HubSpot pipelines, and automated reporting that connects campaign performance to pipeline. A 65% email open rate doesn't happen by accident.</div>
-          <div class="exp-tags">
-            <span class="exp-tag">n8n</span>
-            <span class="exp-tag">Salesforce Pardot</span>
-            <span class="exp-tag">HubSpot CRM</span>
-            <span class="exp-tag">Email Lifecycle</span>
-          </div>
+        <div class="filters" role="group" aria-label="Filter projects by discipline">
+          <button type="button" data-filter="all" aria-pressed="true">All work</button>
+          <button type="button" data-filter="automation" aria-pressed="false">Automation</button>
+          <button type="button" data-filter="lifecycle" aria-pressed="false">Lifecycle &amp; CRM</button>
+          <button type="button" data-filter="performance" aria-pressed="false">Performance</button>
+          <button type="button" data-filter="seo" aria-pressed="false">SEO</button>
+          <button type="button" data-filter="creative" aria-pressed="false">Creative</button>
         </div>
-      </div>
+        <p id="filter-status" role="status" aria-live="polite"></p>
 
-      <div class="expertise-card fade-up">
-        <div class="exp-num">03</div>
-        <div>
-          <div class="exp-title">Analytics, Attribution & Reporting</div>
-          <div class="exp-body">Marketing without attribution is guesswork. I implement GA4, GTM, Looker Studio, and Power BI setups that track the full customer journey — so budget decisions are backed by evidence, not intuition.</div>
-          <div class="exp-tags">
-            <span class="exp-tag">GA4 & GTM</span>
-            <span class="exp-tag">Looker Studio</span>
-            <span class="exp-tag">Power BI</span>
-            <span class="exp-tag">SQL</span>
-            <span class="exp-tag">Attribution Modelling</span>
-          </div>
+        <div class="work-grid" id="work-grid">
+          <article class="card featured reveal" data-cat="performance lifecycle">
+            <div class="card-visual"><div class="art art-navy"><span class="ghost-num">01</span></div><span class="cat">Fintech · Paid Media</span>
+              <div class="result"><b>130%</b><span>ROI growth</span></div></div>
+            <div class="card-body">
+              <h3>B2B Fintech Acquisition Campaign</h3>
+              <p>Full-funnel acquisition for a UK B2B payments platform: LinkedIn targeting, Pardot nurture and co-branded partner campaigns in a market where trust is the buying criterion.</p>
+              <ul class="tags"><li>LinkedIn Ads</li><li>Salesforce Pardot</li><li>Google &amp; Meta</li><li>B2B lead gen</li></ul>
+              <details><summary>Read the case study</summary><div class="case">
+                <div><h4>Situation</h4><p>A regulated, trust-dependent B2B payments platform needed partner and customer acquisition that paid spend alone wasn't delivering.</p></div>
+                <div><h4>What I did</h4><p>Built a full-funnel programme: <strong>LinkedIn acquisition</strong> aimed at decision-makers, <strong>Pardot nurture sequences</strong> for prospects not ready to convert, and <strong>co-branded campaigns with institutional partners</strong> to borrow their trust.</p></div>
+                <div><h4>Result</h4><p><strong>130% ROI growth</strong> on the fintech account, with lifecycle nurture carrying prospects from first touch to conversion.</p></div>
+              </div></details>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="automation">
+            <div class="card-visual"><div class="art art-teal"><span class="ghost-num">02</span></div><span class="cat">E-Commerce · Automation</span>
+              <div class="result"><b>40%</b><span>Less manual work</span></div></div>
+            <div class="card-body">
+              <h3>Multi-Brand n8n Workflow: Inventory to Campaign</h3>
+              <p>An automated pipeline connecting live inventory data directly to ad campaigns and lifecycle emails, so what is promoted always matches what is actually in stock.</p>
+              <ul class="tags"><li>n8n</li><li>APIs &amp; webhooks</li><li>Google Shopping</li><li>Lifecycle email</li></ul>
+              <details><summary>Read the case study</summary><div class="case">
+                <div><h4>Situation</h4><p>Across multiple retail brands, campaign and email updates depended on manual inventory checks, and ads routinely risked promoting stale or out-of-stock products.</p></div>
+                <div><h4>What I did</h4><p>Designed and built an <strong>n8n pipeline</strong> syncing live inventory into campaigns and lifecycle emails, removing the manual reconciliation step entirely.</p></div>
+                <div><h4>Result</h4><p><strong>40% reduction in operational overhead</strong>, and promotions that always reflect real stock.</p></div>
+              </div></details>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="lifecycle">
+            <div class="card-visual"><div class="art art-gold"><span class="ghost-num">03</span></div><span class="cat">CRM · Lifecycle</span>
+              <div class="result" style="color:var(--navy)"><b>65%</b><span>Email open rate</span></div></div>
+            <div class="card-body">
+              <h3>Pardot Nurture Programme</h3>
+              <p>Segmented email journeys in Salesforce Pardot achieving a 65% open rate and 10% conversion, well above B2B benchmarks.</p>
+              <ul class="tags"><li>Salesforce Pardot</li><li>Segmentation</li><li>Lead scoring</li><li>Journey design</li></ul>
+              <details><summary>Read the case study</summary><div class="case">
+                <div><h4>Situation</h4><p>Prospects were going cold between first touch and sales conversation; generic sends weren't moving them.</p></div>
+                <div><h4>What I did</h4><p>Designed <strong>segmented nurture journeys</strong> in Pardot, each touch written for that segment's stage in the buying process, with lead scoring to surface sales-ready prospects.</p></div>
+                <div><h4>Result</h4><p><strong>65% open rate and 10% conversion</strong> across the programme.</p></div>
+              </div></details>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="performance automation">
+            <div class="card-visual"><div class="art art-navy"><span class="ghost-num">04</span></div><span class="cat">E-Commerce · Retail</span>
+              <div class="result"><b>ROAS</b><span>First, always</span></div></div>
+            <div class="card-body">
+              <h3>Retail Growth Strategy: Wireless Warehouse</h3>
+              <p>Marketing operations and growth for a multi-brand Ontario retail ecosystem: Google Shopping, Meta and TikTok strategy for a high-SKU consumer electronics catalogue, plus CRM, automation and dashboards.</p>
+              <ul class="tags"><li>Google Shopping</li><li>Meta &amp; TikTok Ads</li><li>Feed management</li><li>GA4 / Looker</li></ul>
+              <details><summary>Read the case study</summary><div class="case">
+                <div><h4>Situation</h4><p>A high-SKU, multi-brand retail operation where inventory and campaign strategy have to move together, in Ontario, Subi's local Canadian market experience.</p></div>
+                <div><h4>What I did</h4><p>Built <strong>Google Shopping infrastructure</strong>, optimised product feeds, ran <strong>Meta and TikTok acquisition</strong> calibrated to ROAS, and set up CRM/automation with <strong>GA4 and Looker dashboards</strong> across the brand ecosystem.</p></div>
+                <div><h4>Result</h4><p>A ROAS-first, data-driven growth system spanning paid media, feeds, CRM and reporting. <em>(Part-time contract, Sep 2025 to Oct 2026.)</em></p></div>
+              </div></details>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="seo">
+            <div class="card-visual"><div class="art art-teal"><span class="ghost-num">05</span></div><span class="cat">SEO · Organic Growth</span>
+              <div class="result"><b>+40%</b><span>Organic traffic</span></div></div>
+            <div class="card-body">
+              <h3>40% Organic Traffic Growth in 12 Months</h3>
+              <p>Technical SEO and content strategy delivering sustained organic growth through search-intent mapping and on-page architecture.</p>
+              <ul class="tags"><li>Technical SEO</li><li>Intent mapping</li><li>SEMrush</li><li>Content architecture</li></ul>
+              <details><summary>Read the case study</summary><div class="case">
+                <div><h4>Situation</h4><p>Organic visibility wasn't compounding: pages existed, but they weren't structured around how buyers actually search.</p></div>
+                <div><h4>What I did</h4><p>Mapped <strong>search intent</strong> to page architecture, fixed technical foundations, and built content that answers the questions each funnel stage asks, the same discipline now extended to GEO/AEO visibility in AI answers.</p></div>
+                <div><h4>Result</h4><p><strong>40% organic traffic growth over 12 months</strong>, sustained rather than spiked.</p></div>
+              </div></details>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="automation lifecycle">
+            <div class="card-visual"><div class="art art-gold"><span class="ghost-num">06</span></div><span class="cat">GitHub · Lead Systems</span>
+              <div class="result" style="color:var(--navy)"><b>B2B</b><span>Lead capture</span></div></div>
+            <div class="card-body">
+              <h3>Automated B2B Lead Capture</h3>
+              <p>A working lead-capture system built and published on GitHub, covering enquiry in, instant response, qualification, routing and follow-up: the enquiry-to-booking flow, end to end.</p>
+              <ul class="tags"><li>n8n</li><li>HubSpot</li><li>Webhooks</li><li>Lead routing</li></ul>
+              <a class="card-link" href="https://github.com/SUBITCHAKA-NAGASUNDARAM/Automated-B2B-Lead-Capture-Revenue-Scoring-Engine" target="_blank" rel="noopener">View this project on GitHub
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+              <details><summary>Read the case study</summary><div class="case">
+                <div><h4>Situation</h4><p>Enquiries that wait lose. Most small teams reply hours later, follow up inconsistently, and never measure response time.</p></div>
+                <div><h4>What I did</h4><p>Built an automated flow: <strong>instant reply</strong>, hot/warm/cold qualification, <strong>hot leads to a human within the hour</strong>, warm leads get proof plus a booking link, Day 1/3/7 follow-up that <strong>stops the moment someone books</strong>, and same-day no-show rescue.</p></div>
+                <div><h4>Result</h4><p>Proof of method, tested end to end, measured on reply rate, booking rate and time-to-first-response.</p></div>
+              </div></details>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="creative performance">
+            <div class="card-visual"><div class="art art-navy"><span class="ghost-num">07</span></div><span class="cat">Creative · Social Ads</span>
+              <div class="result"><b>3</b><span>Verticals</span></div></div>
+            <div class="card-body">
+              <h3>Ad Creative Portfolio</h3>
+              <p>Social ad creatives, landing-page designs and campaign visual assets across e-commerce, wellness and fintech, built to the message each funnel stage needs, not decoration.</p>
+              <ul class="tags"><li>Meta &amp; TikTok creative</li><li>Landing pages</li><li>Campaign assets</li><li>CRO</li></ul>
+              <details><summary>Read the case study</summary><div class="case">
+                <div><h4>Situation</h4><p>Performance campaigns stall when creative speaks to everyone and therefore no one.</p></div>
+                <div><h4>What I did</h4><p>Produced <strong>segment-matched creative</strong> and landing pages for e-commerce, wellness and fintech campaigns, iterating against campaign data rather than opinion.</p></div>
+                <div><h4>Result</h4><p>A reusable creative system across three verticals, tied directly to the paid and lifecycle programmes above.</p></div>
+              </div></details>
+            </div>
+          </article>
         </div>
+        <p class="work-note">Results shown are the figures from Subi's published portfolio. Full methodology and supporting detail are available in conversation. Ask, and she'll walk through exactly how each number was produced.</p>
       </div>
-
-      <div class="expertise-card fade-up">
-        <div class="exp-num">04</div>
-        <div>
-          <div class="exp-title">E-Commerce Growth & SEO</div>
-          <div class="exp-body">From product feed optimisation to technical SEO architecture to marketplace scaling across Amazon, Shopify, and Etsy — I build organic and commerce infrastructure that compounds over time, not just spikes during campaign windows.</div>
-          <div class="exp-tags">
-            <span class="exp-tag">Technical SEO</span>
-            <span class="exp-tag">Shopify</span>
-            <span class="exp-tag">Amazon</span>
-            <span class="exp-tag">CRO</span>
-            <span class="exp-tag">Product Feed Optimisation</span>
-          </div>
-        </div>
-      </div>
-
     </div>
   </section>
 
-  <!-- PORTFOLIO -->
-  <section id="portfolio">
-    <p class="section-label fade-up">Selected Work</p>
-    <h2 class="section-title fade-up">Projects & Case Studies</h2>
-    <p class="section-sub fade-up">Case studies, ad creatives, and campaign work — being documented now. Check back soon.</p>
-    <div class="portfolio-grid">
-
-      <div class="portfolio-card fade-up">
-        <div class="pc-thumb rose-bg">📈</div>
-        <div class="pc-body">
-          <div class="pc-tag">Fintech · Paid Media</div>
-          <div class="pc-title">130% ROI: B2B Fintech Acquisition Campaign</div>
-          <div class="pc-desc">Full-funnel paid strategy combining LinkedIn, Google, and Meta to drive digital transactions and app growth for a UK payments platform.</div>
-          <span class="pc-badge">Case Study Coming Soon</span>
+  <!-- 03 SECTORS -->
+  <section id="sectors" class="wrap">
+    <div class="sec-grid">
+      <div class="sec-label reveal from-left"><div class="sec-num">03 / 06</div><p class="sec-kicker">Sectors</p></div>
+      <div>
+        <div class="sec-head reveal">
+          <h2>Industries I've <span class="serif-i">moved the needle</span> in</h2>
+          <p>Every industry has a different growth constraint. The systems (CRM, lifecycle, automation, reporting) stay the same; the levers change.</p>
+        </div>
+        <div class="sectors">
+          <div class="sector reveal"><h3>E-Commerce &amp; Retail</h3><p>Google Shopping infrastructure, feed optimisation and Meta/TikTok acquisition calibrated to ROAS in high-SKU, multi-brand environments.</p><span></span></div>
+          <div class="sector reveal"><h3>Fintech &amp; B2B Payments</h3><p>Precision targeting and lifecycle strategy in regulated, trust-dependent markets: LinkedIn acquisition, Pardot nurture, co-branded partner campaigns.</p><span class="fig">130%<small>ROI growth</small></span></div>
+          <div class="sector reveal"><h3>B2B SaaS &amp; Tech</h3><p>Demand generation for long sales cycles: ABM-adjacent campaigns, HubSpot pipelines and reporting that attributes revenue to the channel that earned it.</p><span></span></div>
+          <div class="sector reveal"><h3>Healthcare &amp; Wellness</h3><p>Compliance-aware, empathetic campaigns with careful segmentation and engagement growth across hospital groups and wellness brands without cutting corners on trust.</p><span></span></div>
+          <div class="sector reveal"><h3>Non-Profit &amp; Social Impact</h3><p>Maximum reach from minimal budgets: a $40K/month Google Ads Grant managed to a 70% CTR improvement, plus marketplace scaling across Amazon, Shopify and Etsy.</p><span class="fig">+70%<small>CTR</small></span></div>
+          <div class="sector reveal"><h3>Fintech &amp; Mobile Apps</h3><p>Launch-stage acquisition built from zero for a UAE gold-saving app: channel infrastructure, Firebase/GA4 tracking and campaign frameworks.</p><span class="fig">120%<small>ROI growth</small></span></div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="portfolio-card fade-up">
-        <div class="pc-thumb sage-bg">⚙️</div>
-        <div class="pc-body">
-          <div class="pc-tag">E-Commerce · Automation</div>
-          <div class="pc-title">Multi-Brand n8n Workflow: Inventory to Campaign</div>
-          <div class="pc-desc">Automated pipeline connecting live inventory data to ad campaigns and lifecycle emails — cutting operational overhead by 40%.</div>
-          <span class="pc-badge">Case Study Coming Soon</span>
+  <!-- 04 TOOLS -->
+  <section id="tools" class="wrap">
+    <div class="sec-grid">
+      <div class="sec-label reveal from-left"><div class="sec-num">04 / 06</div><p class="sec-kicker">Stack</p></div>
+      <div>
+        <div class="sec-head reveal"><h2>Tools I work in <span class="serif-i">daily</span></h2></div>
+        <div class="tools">
+          <div class="tool-group reveal"><h3>CRM, lifecycle &amp; automation</h3>
+            <ul class="tags"><li>HubSpot</li><li>Salesforce Pardot</li><li>Salesforce CRM</li><li>Klaviyo</li><li>Mailchimp</li><li>Zoho CRM</li><li>n8n</li></ul></div>
+          <div class="tool-group reveal"><h3>Paid media</h3>
+            <ul class="tags"><li>Google Ads</li><li>Google Shopping</li><li>Meta Ads</li><li>LinkedIn Ads</li><li>TikTok Ads</li><li>Amazon Ads</li><li>Microsoft Ads</li></ul></div>
+          <div class="tool-group reveal"><h3>Analytics &amp; SEO</h3>
+            <ul class="tags"><li>GA4</li><li>Google Tag Manager</li><li>Looker Studio</li><li>Power BI</li><li>SEMrush</li><li>SQL</li><li>Firebase</li></ul></div>
+          <div class="tool-group reveal"><h3>Commerce &amp; AI</h3>
+            <ul class="tags"><li>Shopify</li><li>Merchant Center</li><li>Amazon &amp; Etsy</li><li>APIs &amp; webhooks</li><li>AI workflow tools</li><li>Python / JavaScript logic</li></ul></div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="portfolio-card fade-up">
-        <div class="pc-thumb sand-bg">✉️</div>
-        <div class="pc-body">
-          <div class="pc-tag">CRM · Lifecycle</div>
-          <div class="pc-title">Pardot Nurture Programme: 65% Open Rate</div>
-          <div class="pc-desc">Designed and implemented segmented email journeys that achieved a 65% open rate and 10% conversion — well above industry benchmarks.</div>
-          <span class="pc-badge">Case Study Coming Soon</span>
+  <!-- 05 EXPERIENCE -->
+  <section id="experience" class="wrap">
+    <div class="sec-grid">
+      <div class="sec-label reveal from-left"><div class="sec-num">05 / 06</div><p class="sec-kicker">Experience</p></div>
+      <div>
+        <div class="sec-head reveal">
+          <h2>Where the <span class="serif-i">work happened</span></h2>
+          <p>Full-time and contract engagements, labelled honestly. Post-Crosspay roles were expert consultant / contract work across several organisations.</p>
+        </div>
+        <ol class="timeline">
+          <li class="reveal"><div class="t-when">Sep 2025 to Oct 2026</div><div class="t-body">
+            <h3>Marketing Operations &amp; Automation Lead <span class="badge">Part-time contract</span></h3>
+            <p class="org">Wireless Warehouse · Ontario, Canada</p>
+            <p>Multi-brand retail ecosystem: CRM and automation, AI workflows, Google Shopping and paid social, GA4/Looker dashboards.</p></div></li>
+          <li class="reveal"><div class="t-when">Aug 2024 to Nov 2025</div><div class="t-body">
+            <h3>Senior Growth Marketing &amp; Automation Lead <span class="badge">Contract</span></h3>
+            <p class="org">Vamoch Creative Agency</p>
+            <p>n8n, webhook and AI automation; Google, Meta, LinkedIn, TikTok and Amazon campaigns; attribution and A/B testing.</p></div></li>
+          <li class="reveal"><div class="t-when">Aug to Oct 2025</div><div class="t-body">
+            <h3>Lifecycle Marketing &amp; Automation Lead <span class="badge">Contract</span></h3>
+            <p class="org">mygoldwallet · Dubai (UAE gold-saving app)</p>
+            <p>Email and SMS onboarding and re-engagement journeys, A/B testing, launch acquisition frameworks, with 120% ROI growth in the first cycle.</p></div></li>
+          <li class="reveal"><div class="t-when">Nov 2024 to Aug 2025</div><div class="t-body">
+            <h3>Marketing Automation &amp; Performance Specialist <span class="badge">Contract</span></h3>
+            <p class="org">H.R. Mental Wellness Centre · British Columbia, Canada</p>
+            <p>Privacy-compliant healthcare campaigns across Google, Meta and LinkedIn, with performance dashboards.</p></div></li>
+          <li class="reveal"><div class="t-when">Jun 2022 to Sep 2024</div><div class="t-body">
+            <h3>Digital Marketing &amp; CRM Manager <span class="badge">Full-time</span></h3>
+            <p class="org">Crosspay · UK B2B SaaS white-label money-transfer platform</p>
+            <p>Pardot, Mailchimp and Twilio lifecycle programmes, lead scoring, SEO (+40% organic) and paid media across Google, LinkedIn, Meta and Bing. 65% email open rate, 10% conversion, 130% ROI growth.</p></div></li>
+          <li class="reveal"><div class="t-when">Jan 2022 to Nov 2024</div><div class="t-body">
+            <h3>Marketing Operations &amp; CRM Consultant <span class="badge">Contract</span></h3>
+            <p class="org">KGM Hospital · Coimbatore, India</p>
+            <p>Patient intake pipelines, CAC tracking, appointment and follow-up automation.</p></div></li>
+          <li class="reveal"><div class="t-when">Jul 2017 to Jan 2024</div><div class="t-body">
+            <h3>Marketing Systems &amp; SEO Specialist <span class="badge">Contract</span></h3>
+            <p class="org">Sneha Karma Foundation · San Jose, US</p>
+            <p>SEO/SEM, donor email, Zoho CRM and marketplace operations across Shopify, Etsy and Amazon for artisan product lines.</p></div></li>
+          <li class="reveal"><div class="t-when">Mar 2020 to Jun 2022</div><div class="t-body">
+            <h3>Digital Marketing &amp; Analytics Strategist</h3>
+            <p class="org">Additude Advertising</p>
+            <p>Paid media, Google Analytics audits and e-commerce growth across Shopify and Zoho.</p></div></li>
+          <li class="reveal"><div class="t-when">Jun 2013 to Feb 2016</div><div class="t-body">
+            <h3>Software Engineer</h3>
+            <p class="org">HCLTech</p>
+            <p>Enterprise software development, the technical foundation behind today's API, webhook and automation work.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 EDUCATION -->
+  <section id="education" class="wrap">
+    <div class="sec-grid">
+      <div class="sec-label reveal from-left"><div class="sec-num">06 / 06</div><p class="sec-kicker">Education</p></div>
+      <div>
+        <div class="sec-head reveal"><h2>Trained in Canada, <span class="serif-i">grounded in engineering</span></h2></div>
+        <div class="edu">
+          <article class="edu-card edu-navy reveal from-left">
+            <p class="k">University of Toronto Mississauga</p>
+            <h3>Digital Marketing Management</h3>
+            <p>Postgraduate studies in digital marketing strategy, analytics and campaign management in the Greater Toronto Area.</p>
+          </article>
+          <article class="edu-card edu-teal offset reveal from-right">
+            <p class="k">Anna University</p>
+            <h3>BTech, Information Technology</h3>
+            <p>Engineering degree that underpins the technical side of the practice: tracking, APIs, data and automation logic.</p>
+            <span class="medal">★ Gold Medalist</span>
+          </article>
+        </div>
+
+        <div class="nova reveal">
+          <div class="knight" aria-hidden="true">♞</div>
+          <div>
+            <h2>Also building: Novaknights Digital Growth Studio</h2>
+            <p>Alongside the job search, Subi is developing Novaknights, an AI visibility and lead systems studio for Canadian small and medium businesses: getting recommended by AI engines, and never missing an enquiry. Your Growth · Our Battle.</p>
+          </div>
+          <a class="handle" href="https://www.instagram.com/novaknights_digital_studio" target="_blank" rel="noopener">@novaknights_digital_studio</a>
         </div>
       </div>
-
-      <div class="portfolio-card fade-up">
-        <div class="pc-thumb rose-bg">🛒</div>
-        <div class="pc-body">
-          <div class="pc-tag">E-Commerce · Google Shopping</div>
-          <div class="pc-title">Retail Growth Strategy: Wireless Warehouse</div>
-          <div class="pc-desc">End-to-end Google Shopping, Meta, and TikTok strategy for a high-SKU consumer electronics brand — ROAS-first, data-driven.</div>
-          <span class="pc-badge">Case Study Coming Soon</span>
-        </div>
-      </div>
-
-      <div class="portfolio-card fade-up">
-        <div class="pc-thumb sage-bg">🔍</div>
-        <div class="pc-body">
-          <div class="pc-tag">SEO · Organic Growth</div>
-          <div class="pc-title">40% Organic Traffic Growth in 12 Months</div>
-          <div class="pc-desc">Technical SEO and content strategy delivering sustained organic traffic growth through search intent mapping and on-page architecture.</div>
-          <span class="pc-badge">Case Study Coming Soon</span>
-        </div>
-      </div>
-
-      <div class="portfolio-card fade-up">
-        <div class="pc-thumb sand-bg">🎨</div>
-        <div class="pc-body">
-          <div class="pc-tag">Creative · Social Ads</div>
-          <div class="pc-title">Ad Creative Portfolio</div>
-          <div class="pc-desc">Social media ad creatives, landing page designs, and campaign visual assets across e-commerce, wellness, and fintech verticals.</div>
-          <span class="pc-badge">Portfolio Coming Soon</span>
-        </div>
-      </div>
-
     </div>
   </section>
 
   <!-- CONTACT -->
-  <section id="contact">
-    <p class="section-label fade-up">Get In Touch</p>
-    <h2 class="section-title fade-up">Let's Make Bigger things Together</h2>
-    <p class="section-sub fade-up">
-      If you're looking for a growth partner who can diagnose the problem, 
-      build the system, and stay accountable to the numbers — let's talk.
-    </p>
-    <div class="contact-ctas fade-up">
-      <a href="mailto:subis.na@gmail.com" class="btn-light">subis.na@gmail.com</a>
-      <a href="https://linkedin.com/in/subitchaka-n-318394120" target="_blank" rel="noopener" class="btn-ghost-lt">LinkedIn Profile</a>
+  <div class="wrap">
+    <div class="contact reveal" id="contact">
+      <p class="k">Contact: available immediately</p>
+      <h2>Looking for a marketing operations specialist who <span class="serif-i">owns the numbers?</span></h2>
+      <p>Subi is available immediately for a full-time remote role anywhere in Canada. Canadian Permanent Resident, no sponsorship required, based in Brampton, Ontario. The fastest way to reach her is email or LinkedIn.</p>
+      <div class="contact-actions">
+        <a class="btn btn-amber" href="mailto:subis.na@gmail.com?subject=Marketing%20Operations%20opportunity%20for%20Subitchaka%20Nagasundaram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          subis.na@gmail.com</a>
+        <button class="btn btn-ghostw" type="button" id="copy-email">Copy email address</button>
+        <a class="btn btn-ghostw" href="https://www.linkedin.com/in/subitchaka-n-318394120" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      </div>
+      <p class="copy-note" id="copy-note" role="status" aria-live="polite"></p>
     </div>
-  </section>
 
-  <!-- FOOTER -->
-  <footer>
-    <span class="footer-logo">Subitchaka.</span>
-    <p>© 2026 Subitchaka Nagasundaram · Brampton, ON, Canada · All rights reserved.</p>
-  </footer>
+    <footer>
+      <div>
+        <div class="f-brand">Subitchaka <span>Nagasundaram</span></div>
+        <p>Marketing Operations, Lifecycle &amp; Performance Marketing. Brampton, Ontario, remote across Canada.</p>
+      </div>
+      <div>
+        <h3>Sections</h3>
+        <ul>
+          <li><a href="#expertise">Expertise</a></li>
+          <li><a href="#work">Selected work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#education">Education</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Elsewhere</h3>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/subitchaka-n-318394120" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/SUBITCHAKA-NAGASUNDARAM" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="mailto:subis.na@gmail.com">subis.na@gmail.com</a></li>
+          <li><a href="#top">Back to top ↑</a></li>
+        </ul>
+      </div>
+    </footer>
+    <div class="f-bottom">
+      <span>© Subitchaka Nagasundaram · Brampton, Ontario, Canada</span>
+      <span>♞ Your Growth · Our Battle</span>
+    </div>
+  </div>
+</main>
 
-  <!-- SCRIPTS -->
-  <script>
-    // Counter animation
-    function animateCounter(el) {
-      const target   = +el.dataset.target;
-      const prefix   = el.dataset.prefix || '';
-      const suffix   = el.dataset.suffix || '';
-      const duration = 1600;
-      const steps    = duration / 16;
-      let current    = 0;
-      const inc      = target / steps;
-      const timer    = setInterval(() => {
-        current += inc;
-        if (current >= target) { current = target; clearInterval(timer); }
-        el.textContent = prefix + Math.round(current) + suffix;
-      }, 16);
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Marquee: duplicate the strip for a seamless loop */
+  var track = document.getElementById('marquee-track');
+  if (track && !reduce) { track.innerHTML += track.innerHTML; }
+
+  /* Scroll progress + sticky nav state + hero parallax (single rAF loop) */
+  var progress = document.getElementById('progress');
+  var nav = document.getElementById('nav');
+  var ghost = document.getElementById('hero-ghost');
+  var ring = document.getElementById('hero-ring');
+  var facts = document.getElementById('hero-facts');
+  var hero = document.getElementById('hero');
+  var ticking = false;
+  function onScroll(){
+    var y = window.scrollY || window.pageYOffset;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+    nav.classList.toggle('scrolled', y > 24);
+    if (!reduce && y < hero.offsetHeight + 120) {
+      ghost.style.transform = 'translateY(' + (y * 0.22) + 'px)';
+      ring.style.transform = 'translateY(' + (y * -0.12) + 'px)';
+      if (window.innerWidth >= 980) facts.style.transform = 'translateY(' + (y * 0.06) + 'px)';
     }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
 
-    const statsStrip = document.querySelector('.stats-strip');
-    let countersRan  = false;
-    new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting && !countersRan) {
-        countersRan = true;
-        document.querySelectorAll('.stat-number[data-target]').forEach(animateCounter);
-      }
-    }, { threshold: 0.3 }).observe(statsStrip);
-
-    // Scroll fade-in
-    const fadeObs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('visible'); fadeObs.unobserve(e.target); }
+  /* Reveal on scroll, with a gentle stagger among siblings */
+  var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  function revealAll(){ items.forEach(function(el){ el.classList.add('in'); }); }
+  if (reduce || !('IntersectionObserver' in window)) {
+    revealAll();
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          /* Already well inside the viewport (anchor jump, restored scroll,
+             full-page capture): show instantly instead of mid-fade.
+             Entering from the bottom edge during normal scroll: animate. */
+          if (en.boundingClientRect.top < window.innerHeight * 0.55) {
+            en.target.style.transitionDelay = '0ms';
+            en.target.classList.add('instant');
+          }
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
       });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.fade-up').forEach(el => fadeObs.observe(el));
-  </script>
+    }, { threshold: 0.06, rootMargin: '0px 0px -6% 0px' });
+    items.forEach(function(el){
+      var sibs = el.parentElement ? Array.prototype.filter.call(el.parentElement.children, function(c){ return c.classList && c.classList.contains('reveal'); }) : [];
+      var idx = sibs.indexOf(el);
+      if (idx > 0) el.style.transitionDelay = Math.min(idx * 70, 350) + 'ms';
+    });
+    /* Arm (hide + observe) only elements approaching the viewport. */
+    var armTicking = false;
+    function armCheck(){
+      armTicking = false;
+      var limit = window.innerHeight * 1.18;
+      items.forEach(function(el){
+        if (el.classList.contains('armed') || el.classList.contains('in')) return;
+        var r = el.getBoundingClientRect();
+        if (r.top < limit && r.bottom > 0) {
+          el.classList.add('armed');
+          io.observe(el);
+        }
+      });
+    }
+    window.addEventListener('scroll', function(){
+      if (!armTicking) { armTicking = true; window.requestAnimationFrame(armCheck); }
+    }, { passive: true });
+    window.addEventListener('resize', armCheck);
+    armCheck();
+    /* Safety: never leave content hidden if observation stalls */
+    setTimeout(function(){
+      items.forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight) el.classList.add('in');
+      });
+    }, 1600);
+  }
+
+  /* Animated counters */
+  var counters = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+  function runCounter(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    if (reduce) { el.textContent = target; return; }
+    var start = null, dur = 1500;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased);
+      if (p < 1) window.requestAnimationFrame(step);
+    }
+    window.requestAnimationFrame(step);
+  }
+  if ('IntersectionObserver' in window && !reduce) {
+    /* Final values stay in the markup until the count actually starts,
+       so no capture or jump ever shows 0%. */
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          if (en.boundingClientRect.top < window.innerHeight * 0.55) {
+            en.target.textContent = en.target.getAttribute('data-count');
+          } else {
+            en.target.textContent = '0';
+            runCounter(en.target);
+          }
+          cio.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(function(el){ cio.observe(el); });
+  }
+
+  /* Active nav link */
+  var navLinks = {};
+  document.querySelectorAll('[data-nav]').forEach(function(a){ navLinks[a.getAttribute('data-nav')] = a; });
+  if ('IntersectionObserver' in window) {
+    var nio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          Object.keys(navLinks).forEach(function(k){ navLinks[k].classList.toggle('active', k === en.target.id); });
+        }
+      });
+    }, { rootMargin: '-38% 0px -55% 0px' });
+    ['expertise','work','experience','education'].forEach(function(id){
+      var s = document.getElementById(id); if (s) nio.observe(s);
+    });
+  }
+
+  /* Project filtering */
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.filters button'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#work-grid .card'));
+  var status = document.getElementById('filter-status');
+  function applyFilter(name, label){
+    var shown = 0;
+    cards.forEach(function(card){
+      var cats = (card.getAttribute('data-cat') || '').split(' ');
+      var match = name === 'all' || cats.indexOf(name) !== -1;
+      card.hidden = !match;
+      if (match) { shown++; card.classList.add('in'); }
+    });
+    buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === name)); });
+    status.textContent = name === 'all'
+      ? 'Showing all ' + shown + ' projects.'
+      : 'Showing ' + shown + ' ' + label + ' project' + (shown === 1 ? '' : 's') + '.';
+  }
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){ applyFilter(b.getAttribute('data-filter'), b.textContent.trim()); });
+  });
+  applyFilter('all', 'All work');
+
+  /* Copy email */
+  var copyBtn = document.getElementById('copy-email');
+  var note = document.getElementById('copy-note');
+  copyBtn.addEventListener('click', function(){
+    var email = 'subis.na@gmail.com';
+    function done(){ note.textContent = 'Copied: ' + email; }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = email; ta.setAttribute('readonly',''); ta.style.position='absolute'; ta.style.left='-9999px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(e){ note.textContent = 'Email: ' + email; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(done, fallback);
+    } else { fallback(); }
+  });
+})();
+</script>
 </body>
 </html>
