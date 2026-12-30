@@ -18,8 +18,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500;1,6..72,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
 <style>
-/* Nova Knights brand palette: exact, from Subi's brand sheet
-   Core logo:  Midnight Navy #1C2E4A · Luminous Champagne Gold #D4AF37 · Crisp White #FFFFFF
+/* Personal brand palette
+   Core:  Midnight Navy #1C2E4A · Luminous Champagne Gold #D4AF37 · Crisp White #FFFFFF
    Web/UI 60/30/10: White Onyx #FDFDFD (60% base) · Deep Teal #005F6B (30% brand) · Amber Gold #F39C12 (10% action) */
 :root{
   color-scheme:light;
@@ -115,7 +115,7 @@ h1 .gold-rule{display:block;width:88px;height:6px;background:linear-gradient(90d
 
 .hero-facts{margin-top:44px;background:var(--navy);color:#e9eef6;padding:28px 28px 10px;position:relative;box-shadow:12px 12px 0 var(--teal);will-change:transform}
 @media(min-width:980px){.hero-facts{margin-top:118px}}
-.hero-facts::before{content:"♞";position:absolute;right:20px;top:14px;font-size:30px;color:var(--champagne);font-family:"Newsreader",serif}
+.hero-facts::before{content:"◆";font-size:16px;position:absolute;right:20px;top:14px;font-size:30px;color:var(--champagne)}
 .hero-facts h2{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--champagne);margin:0 0 18px;font-weight:800}
 .hero-facts dl{margin:0}
 .hero-facts div{display:flex;justify-content:space-between;gap:20px;border-top:1px solid rgba(255,255,255,.14);padding:13px 0}
@@ -164,6 +164,8 @@ section{padding-top:72px;padding-bottom:16px}
 @media(min-width:820px){.exp{grid-template-columns:64px minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}}
 .exp .num{font-family:"IBM Plex Mono",monospace;color:var(--teal);font-size:14px;font-weight:600;padding-top:4px}
 .exp h3{margin:0;font-size:1.28rem;font-weight:800;letter-spacing:-.015em;line-height:1.25}
+.level{display:block;margin-top:8px;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.level.supporting{color:var(--faint)}
 .exp p{margin:0 0 14px;color:var(--muted);font-size:.96rem}
 .tags{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0;padding:0}
 .tags li{font-size:12.5px;font-weight:600;background:var(--white);border:1px solid var(--line-strong);color:var(--muted);padding:4px 11px}
@@ -230,6 +232,7 @@ section{padding-top:72px;padding-bottom:16px}
 @media(min-width:860px){.tool-group:nth-child(odd){padding-right:36px;border-right:1px solid var(--line)}.tool-group:nth-child(even){padding-left:36px}}
 .tool-group h3{margin:0 0 16px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
 .tool-group .tags li{font-size:13.5px;padding:7px 14px;color:var(--navy);font-weight:600;transition:all .18s}
+.tool-tier-note{color:var(--muted);font-size:.95rem;margin:-6px 0 18px}
 .tool-group .tags li:hover{background:var(--navy);color:var(--champagne);border-color:var(--navy);transform:translateY(-2px)}
 
 /* ---------- timeline ---------- */
@@ -244,9 +247,11 @@ section{padding-top:72px;padding-bottom:16px}
 @media(min-width:860px){.t-when{text-align:right}}
 .t-body h3{margin:2px 0 3px;font-size:1.13rem;font-weight:800;letter-spacing:-.01em;line-height:1.35}
 .t-body .org{color:var(--muted);font-weight:600;font-size:.95rem;margin:0 0 7px}
+.t-type{display:inline-block;margin-left:10px;vertical-align:2px;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);background:var(--teal-tint);border:1px solid #bfd8db;padding:3px 8px;white-space:nowrap}
+.t-type.full{color:#7a5b00;background:var(--gold-tint);border-color:var(--champagne)}
 .t-body p{margin:0;color:var(--muted);font-size:.95rem;max-width:68ch}
 
-/* ---------- education + nova ---------- */
+/* ---------- education ---------- */
 .edu{display:grid;gap:22px}
 @media(min-width:860px){.edu{grid-template-columns:1.15fr .85fr}.edu-card.offset{margin-top:44px}}
 .edu-card{padding:34px 30px;position:relative;overflow:hidden;color:var(--white)}
@@ -258,13 +263,6 @@ section{padding-top:72px;padding-bottom:16px}
 .edu-card p{margin:0;color:#c3d0e4;font-size:.96rem;max-width:46ch}
 .edu-teal p{color:#cfe4e7}
 .medal{display:inline-block;margin-top:18px;background:var(--amber);color:var(--navy);font-weight:900;font-size:13px;letter-spacing:.04em;padding:7px 15px}
-.nova{margin-top:56px;background:var(--gold-tint);border:1px solid var(--champagne);padding:32px 28px;display:grid;gap:16px}
-@media(min-width:860px){.nova{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:34px;padding:38px 42px}}
-.nova .knight{font-size:58px;line-height:1;color:var(--navy);font-family:"Newsreader",serif}
-.nova h2{font-size:1.32rem;font-weight:850;letter-spacing:-.015em;margin:0 0 7px}
-.nova p{margin:0;color:var(--muted);font-size:.97rem;max-width:64ch}
-.nova .handle{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--teal);font-size:14px;word-break:break-all;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
-.nova .handle:hover{color:var(--navy)}
 .card-link{display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:6px 0;font-weight:800;font-size:14.5px;color:var(--teal);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
 .card-link:hover{color:var(--navy)}
 .card-link svg{width:16px;height:16px;flex:none}
@@ -272,7 +270,7 @@ section{padding-top:72px;padding-bottom:16px}
 /* ---------- contact + footer ---------- */
 .contact{margin:88px 0 0;background:var(--navy);color:var(--white);padding:48px 28px;position:relative;overflow:hidden}
 @media(min-width:860px){.contact{padding:72px 64px}}
-.contact::before{content:"♞";position:absolute;right:2%;bottom:-14%;font-size:clamp(11rem,24vw,19rem);line-height:1;color:rgba(212,175,55,.13);font-family:"Newsreader",serif;pointer-events:none}
+.contact::before{content:"SN";font-weight:900;letter-spacing:-.05em;position:absolute;right:2%;bottom:-14%;font-size:clamp(11rem,24vw,19rem);line-height:1;color:rgba(212,175,55,.13);font-family:"Newsreader",serif;pointer-events:none}
 .contact .k{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--champagne);margin:0 0 18px}
 .contact h2{font-weight:850;font-size:clamp(2rem,5.4vw,3.4rem);letter-spacing:-.028em;line-height:1.08;margin:0 0 18px;max-width:19ch;position:relative}
 .contact h2 .serif-i{color:var(--champagne)}
@@ -337,7 +335,7 @@ footer a:hover{color:var(--teal);text-decoration:underline;text-underline-offset
 <main id="top">
   <!-- HERO -->
   <div class="hero" id="hero">
-    <div class="hero-ghost" id="hero-ghost" aria-hidden="true">♞</div>
+    <div class="hero-ghost" id="hero-ghost" aria-hidden="true">S</div>
     <div class="hero-ring" id="hero-ring" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <div>
@@ -349,7 +347,7 @@ footer a:hover{color:var(--teal);text-decoration:underline;text-underline-offset
         <div class="hero-ctas">
           <a class="btn btn-navy" href="#work">View selected work
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn-line" href="mailto:subis.na@gmail.com?subject=Marketing%20Operations%20opportunity%20for%20Subitchaka%20Nagasundaram">Email Subi</a>
+          <a class="btn btn-line" href="mailto:subis.na@gmail.com?subject=Marketing%20Operations%20opportunity%20for%20Subitchaka%20Nagasundaram">Email me</a>
           <a class="btn btn-line" href="https://www.linkedin.com/in/subitchaka-n-318394120" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
@@ -391,25 +389,25 @@ footer a:hover{color:var(--teal);text-decoration:underline;text-underline-offset
       <div>
         <div class="sec-head reveal">
           <h2>End-to-end marketing operations, <span class="serif-i">not just campaigns</span></h2>
-          <p>Growth problems are rarely one thing. I work across the full system (capture, nurture, convert, measure), so each part compounds the others.</p>
+          <p>My primary specialisations are marketing operations, lifecycle and automation. Performance, SEO/GEO/AEO and analytics support that core, so capture, nurture, conversion and measurement compound each other.</p>
         </div>
         <div class="exp-list">
-          <article class="exp reveal"><span class="num">01</span><h3>Marketing Operations &amp; CRM</h3>
+          <article class="exp reveal"><span class="num">01</span><h3>Marketing Operations &amp; CRM<span class="level">Primary specialisation</span></h3>
             <div><p>CRM architecture, lead scoring and routing, segmentation, data hygiene and the handoffs between marketing and sales that keep pipeline moving.</p>
             <ul class="tags"><li>HubSpot</li><li>Salesforce</li><li>Lead scoring</li><li>Segmentation</li></ul></div></article>
-          <article class="exp reveal"><span class="num">02</span><h3>Lifecycle &amp; Email Marketing</h3>
+          <article class="exp reveal"><span class="num">02</span><h3>Lifecycle &amp; Email Marketing<span class="level">Primary specialisation</span></h3>
             <div><p>Onboarding, nurture, re-engagement and retention journeys written for where each segment actually is in the buying process, not one-size blasts.</p>
             <ul class="tags"><li>Pardot</li><li>Klaviyo</li><li>Mailchimp</li><li>A/B testing</li></ul></div></article>
-          <article class="exp reveal"><span class="num">03</span><h3>Automation &amp; AI Workflows</h3>
+          <article class="exp reveal"><span class="num">03</span><h3>Automation &amp; AI Workflows<span class="level">Primary specialisation</span></h3>
             <div><p>n8n pipelines and AI-assisted workflows that connect inventory, CRM, ads and email, removing manual work and the errors that come with it.</p>
             <ul class="tags"><li>n8n</li><li>APIs &amp; webhooks</li><li>AI workflows</li><li>Python logic</li></ul></div></article>
-          <article class="exp reveal"><span class="num">04</span><h3>Performance Marketing</h3>
+          <article class="exp reveal"><span class="num">04</span><h3>Performance Marketing<span class="level supporting">Supporting capability</span></h3>
             <div><p>Cross-channel paid strategy and hands-on execution judged on ROAS, CAC and revenue outcomes, not click-through rates.</p>
             <ul class="tags"><li>Google Ads</li><li>Meta Ads</li><li>LinkedIn Ads</li><li>TikTok Ads</li></ul></div></article>
-          <article class="exp reveal"><span class="num">05</span><h3>SEO, GEO &amp; AEO</h3>
+          <article class="exp reveal"><span class="num">05</span><h3>SEO, GEO &amp; AEO<span class="level supporting">Supporting capability</span></h3>
             <div><p>Technical SEO architecture and search-intent mapping, extended to generative and answer-engine visibility so brands get found and recommended by AI.</p>
             <ul class="tags"><li>Technical SEO</li><li>GEO / AEO</li><li>SEMrush</li><li>Content strategy</li></ul></div></article>
-          <article class="exp reveal"><span class="num">06</span><h3>Analytics &amp; Attribution</h3>
+          <article class="exp reveal"><span class="num">06</span><h3>Analytics &amp; Attribution<span class="level supporting">Supporting capability</span></h3>
             <div><p>GA4, GTM and dashboard setups that track the full customer journey, so budget decisions are backed by evidence, not intuition.</p>
             <ul class="tags"><li>GA4 &amp; GTM</li><li>Looker Studio</li><li>Power BI</li><li>Attribution</li></ul></div></article>
         </div>
@@ -490,7 +488,7 @@ footer a:hover{color:var(--teal);text-decoration:underline;text-underline-offset
               <p>Marketing operations and growth for a multi-brand Ontario retail ecosystem: Google Shopping, Meta and TikTok strategy for a high-SKU consumer electronics catalogue, plus CRM, automation and dashboards.</p>
               <ul class="tags"><li>Google Shopping</li><li>Meta &amp; TikTok Ads</li><li>Feed management</li><li>GA4 / Looker</li></ul>
               <details><summary>Read the case study</summary><div class="case">
-                <div><h4>Situation</h4><p>A high-SKU, multi-brand retail operation where inventory and campaign strategy have to move together, in Ontario, Subi's local Canadian market experience.</p></div>
+                <div><h4>Situation</h4><p>A high-SKU, multi-brand retail operation where inventory and campaign strategy have to move together, in Ontario, my local Canadian market experience.</p></div>
                 <div><h4>What I did</h4><p>Built <strong>Google Shopping infrastructure</strong>, optimised product feeds, ran <strong>Meta and TikTok acquisition</strong> calibrated to ROAS, and set up CRM/automation with <strong>GA4 and Looker dashboards</strong> across the brand ecosystem.</p></div>
                 <div><h4>Result</h4><p>A ROAS-first, data-driven growth system spanning paid media, feeds, CRM and reporting. <em>(Sep 2025 to Oct 2026.)</em></p></div>
               </div></details>
@@ -544,7 +542,7 @@ footer a:hover{color:var(--teal);text-decoration:underline;text-underline-offset
             </div>
           </article>
         </div>
-        <p class="work-note">Results shown are the figures from Subi's published portfolio. Full methodology and supporting detail are available in conversation. Ask, and she'll walk through exactly how each number was produced.</p>
+        <p class="work-note">These are my published results. Ask me in conversation and I will walk through the methodology and supporting detail behind each number.</p>
       </div>
     </div>
   </section>
@@ -563,7 +561,7 @@ footer a:hover{color:var(--teal);text-decoration:underline;text-underline-offset
           <div class="sector reveal"><h3>Fintech &amp; B2B Payments</h3><p>Precision targeting and lifecycle strategy in regulated, trust-dependent markets: LinkedIn acquisition, Pardot nurture, co-branded partner campaigns.</p><span class="fig">130%<small>ROI growth</small></span></div>
           <div class="sector reveal"><h3>B2B SaaS &amp; Tech</h3><p>Demand generation for long sales cycles: ABM-adjacent campaigns, HubSpot pipelines and reporting that attributes revenue to the channel that earned it.</p><span></span></div>
           <div class="sector reveal"><h3>Healthcare &amp; Wellness</h3><p>Compliance-aware, empathetic campaigns with careful segmentation and engagement growth across hospital groups and wellness brands without cutting corners on trust.</p><span></span></div>
-          <div class="sector reveal"><h3>Non-Profit &amp; Social Impact</h3><p>Maximum reach from minimal budgets: a $40K/month Google Ads Grant managed to a 70% CTR improvement, plus marketplace scaling across Amazon, Shopify and Etsy.</p><span class="fig">+70%<small>CTR</small></span></div>
+          <div class="sector reveal"><h3>Non-Profit &amp; Social Impact</h3><p>Maximum reach from minimal budgets: a Google Ads Grant managed to a 70% CTR improvement, plus marketplace scaling across Amazon, Shopify and Etsy.</p><span class="fig">+70%<small>CTR</small></span></div>
           <div class="sector reveal"><h3>Fintech &amp; Mobile Apps</h3><p>Launch-stage acquisition built from zero for a UAE gold-saving app: channel infrastructure, Firebase/GA4 tracking and campaign frameworks.</p><span class="fig">120%<small>ROI growth</small></span></div>
         </div>
       </div>
@@ -575,16 +573,15 @@ footer a:hover{color:var(--teal);text-decoration:underline;text-underline-offset
     <div class="sec-grid">
       <div class="sec-label reveal from-left"><div class="sec-num">04 / 06</div><p class="sec-kicker">Stack</p></div>
       <div>
-        <div class="sec-head reveal"><h2>Tools I work in <span class="serif-i">daily</span></h2></div>
+        <div class="sec-head reveal"><h2>Tools &amp; <span class="serif-i">technologies</span></h2>
+          <p>I have grouped my stack by depth, so it is clear where I have production experience and where I have working knowledge.</p></div>
         <div class="tools">
-          <div class="tool-group reveal"><h3>CRM, lifecycle &amp; automation</h3>
-            <ul class="tags"><li>HubSpot</li><li>Salesforce Pardot</li><li>Salesforce CRM</li><li>Klaviyo</li><li>Mailchimp</li><li>Zoho CRM</li><li>n8n</li></ul></div>
-          <div class="tool-group reveal"><h3>Paid media</h3>
-            <ul class="tags"><li>Google Ads</li><li>Google Shopping</li><li>Meta Ads</li><li>LinkedIn Ads</li><li>TikTok Ads</li><li>Amazon Ads</li><li>Microsoft Ads</li></ul></div>
-          <div class="tool-group reveal"><h3>Analytics &amp; SEO</h3>
-            <ul class="tags"><li>GA4</li><li>Google Tag Manager</li><li>Looker Studio</li><li>Power BI</li><li>SEMrush</li><li>SQL</li><li>Firebase</li></ul></div>
-          <div class="tool-group reveal"><h3>Commerce &amp; AI</h3>
-            <ul class="tags"><li>Shopify</li><li>Merchant Center</li><li>Amazon &amp; Etsy</li><li>APIs &amp; webhooks</li><li>AI workflow tools</li><li>Python / JavaScript logic</li></ul></div>
+          <div class="tool-group reveal"><h3>Primary production experience</h3>
+            <p class="tool-tier-note">Tools I have used to build, run and measure live programmes.</p>
+            <ul class="tags"><li>HubSpot</li><li>Salesforce Pardot</li><li>Klaviyo</li><li>n8n</li><li>Google Ads</li><li>Google Shopping</li><li>Meta Ads</li><li>LinkedIn Ads</li><li>TikTok Ads</li><li>GA4</li><li>Google Tag Manager</li><li>Looker Studio</li><li>SEMrush</li><li>Shopify</li></ul></div>
+          <div class="tool-group reveal"><h3>Working knowledge</h3>
+            <p class="tool-tier-note">Tools I can work in and build on, with less day-to-day production depth.</p>
+            <ul class="tags"><li>Salesforce CRM</li><li>Mailchimp</li><li>Zoho CRM</li><li>Amazon Ads</li><li>Microsoft Ads</li><li>Power BI</li><li>SQL</li><li>Firebase</li><li>Merchant Center</li><li>Amazon &amp; Etsy</li><li>APIs &amp; webhooks</li><li>AI workflow tools</li><li>Python / JavaScript logic</li></ul></div>
         </div>
       </div>
     </div>
@@ -597,45 +594,49 @@ footer a:hover{color:var(--teal);text-decoration:underline;text-underline-offset
       <div>
         <div class="sec-head reveal">
           <h2>Where the <span class="serif-i">work happened</span></h2>
-          <p>Roles across fintech, B2B SaaS, e-commerce, healthcare and non-profit organisations.</p>
+          <p>My experience in reverse chronological order, newest first. I have labelled every role clearly as full-time or contract, including contract engagements that ran alongside each other.</p>
         </div>
         <ol class="timeline">
           <li class="reveal"><div class="t-when">Sep 2025 to Oct 2026</div><div class="t-body">
-            <h3>Marketing Operations &amp; Automation Lead</h3>
+            <h3>Marketing Operations &amp; Automation Lead<span class="t-type">Part-time contract</span></h3>
             <p class="org">Wireless Warehouse · Ontario, Canada</p>
-            <p>Multi-brand retail ecosystem: CRM and automation, AI workflows, Google Shopping and paid social, GA4/Looker dashboards.</p></div></li>
-          <li class="reveal"><div class="t-when">Aug 2024 to Nov 2025</div><div class="t-body">
-            <h3>Senior Growth Marketing &amp; Automation Lead</h3>
-            <p class="org">Vamoch Creative Agency</p>
-            <p>n8n, webhook and AI automation; Google, Meta, LinkedIn, TikTok and Amazon campaigns; attribution and A/B testing.</p></div></li>
+            <p>I led marketing operations for a multi-brand retail ecosystem: CRM and automation, AI workflows, Google Shopping and paid social, and GA4/Looker dashboards.</p></div></li>
+          <li class="reveal"><div class="t-when">Aug to Dec 2025</div><div class="t-body">
+            <h3>Marketing Consultant<span class="t-type">Contract</span></h3>
+            <p class="org">Sheen for She</p>
+            <p>I supported Sheen for She as a contract marketing consultant.</p></div></li>
           <li class="reveal"><div class="t-when">Aug to Oct 2025</div><div class="t-body">
-            <h3>Lifecycle Marketing &amp; Automation Lead</h3>
+            <h3>Lifecycle Marketing &amp; Automation Lead<span class="t-type">Contract</span></h3>
             <p class="org">mygoldwallet · Dubai (UAE gold-saving app)</p>
-            <p>Email and SMS onboarding and re-engagement journeys, A/B testing, launch acquisition frameworks, with 120% ROI growth in the first cycle.</p></div></li>
+            <p>I built email and SMS onboarding and re-engagement journeys, ran A/B testing and set up launch acquisition frameworks, with 120% ROI growth in the first cycle.</p></div></li>
           <li class="reveal"><div class="t-when">Nov 2024 to Aug 2025</div><div class="t-body">
-            <h3>Marketing Automation &amp; Performance Specialist</h3>
+            <h3>Marketing Automation &amp; Performance Specialist<span class="t-type">Contract</span></h3>
             <p class="org">H.R. Mental Wellness Centre · British Columbia, Canada</p>
-            <p>Privacy-compliant healthcare campaigns across Google, Meta and LinkedIn, with performance dashboards.</p></div></li>
+            <p>I ran privacy-compliant healthcare campaigns across Google, Meta and LinkedIn, with performance dashboards.</p></div></li>
+          <li class="reveal"><div class="t-when">Aug 2024 to Nov 2025</div><div class="t-body">
+            <h3>Senior Growth Marketing &amp; Automation Lead<span class="t-type">Contract</span></h3>
+            <p class="org">Vamoch Creative Agency</p>
+            <p>I built n8n, webhook and AI automation and ran Google, Meta, LinkedIn, TikTok and Amazon campaigns, with attribution and A/B testing.</p></div></li>
           <li class="reveal"><div class="t-when">Jun 2022 to Sep 2024</div><div class="t-body">
-            <h3>Digital Marketing &amp; CRM Manager</h3>
+            <h3>Digital Marketing &amp; CRM Manager<span class="t-type full">Full-time</span></h3>
             <p class="org">Crosspay · UK B2B SaaS white-label money-transfer platform</p>
-            <p>Pardot, Mailchimp and Twilio lifecycle programmes, lead scoring, SEO (+40% organic) and paid media across Google, LinkedIn, Meta and Bing. 65% email open rate, 10% conversion, 130% ROI growth.</p></div></li>
+            <p>I owned Pardot, Mailchimp and Twilio lifecycle programmes, lead scoring, SEO (+40% organic) and paid media across Google, LinkedIn, Meta and Bing. My results included a 65% email open rate, 10% conversion and 130% ROI growth.</p></div></li>
           <li class="reveal"><div class="t-when">Jan 2022 to Nov 2024</div><div class="t-body">
-            <h3>Marketing Operations &amp; CRM Consultant</h3>
+            <h3>Marketing Operations &amp; CRM Consultant<span class="t-type">Contract</span></h3>
             <p class="org">KGM Hospital · Coimbatore, India</p>
-            <p>Patient intake pipelines, CAC tracking, appointment and follow-up automation.</p></div></li>
-          <li class="reveal"><div class="t-when">Jul 2017 to Jan 2024</div><div class="t-body">
-            <h3>Marketing Systems &amp; SEO Specialist</h3>
-            <p class="org">Sneha Karma Foundation · San Jose, US</p>
-            <p>SEO/SEM, donor email, Zoho CRM and marketplace operations across Shopify, Etsy and Amazon for artisan product lines.</p></div></li>
+            <p>I built patient intake pipelines, CAC tracking, and appointment and follow-up automation.</p></div></li>
           <li class="reveal"><div class="t-when">Mar 2020 to Jun 2022</div><div class="t-body">
-            <h3>Digital Marketing &amp; Analytics Strategist</h3>
+            <h3>Digital Marketing &amp; Analytics Strategist<span class="t-type">Contract</span></h3>
             <p class="org">Additude Advertising</p>
-            <p>Paid media, Google Analytics audits and e-commerce growth across Shopify and Zoho.</p></div></li>
+            <p>I ran paid media, Google Analytics audits and e-commerce growth across Shopify and Zoho.</p></div></li>
+          <li class="reveal"><div class="t-when">Jul 2017 to Jan 2024</div><div class="t-body">
+            <h3>Marketing Systems &amp; SEO Specialist<span class="t-type">Contract</span></h3>
+            <p class="org">Sneha Karma Foundation · San Jose, US</p>
+            <p>I managed SEO/SEM, donor email, Zoho CRM and marketplace operations across Shopify, Etsy and Amazon for artisan product lines.</p></div></li>
           <li class="reveal"><div class="t-when">Jun 2013 to Feb 2016</div><div class="t-body">
-            <h3>Software Engineer</h3>
+            <h3>Software Engineer<span class="t-type full">Full-time</span></h3>
             <p class="org">HCLTech</p>
-            <p>Enterprise software development, the technical foundation behind today's API, webhook and automation work.</p></div></li>
+            <p>I worked in enterprise software development, the technical foundation behind my API, webhook and automation work today.</p></div></li>
         </ol>
       </div>
     </div>
@@ -650,25 +651,17 @@ footer a:hover{color:var(--teal);text-decoration:underline;text-underline-offset
         <div class="edu">
           <article class="edu-card edu-navy reveal from-left">
             <p class="k">University of Toronto Mississauga</p>
-            <h3>Digital Marketing Management</h3>
-            <p>Postgraduate studies in digital marketing strategy, analytics and campaign management in the Greater Toronto Area.</p>
+            <h3>Digital Marketing Management (Certificate)</h3>
+            <p>Certificate in digital marketing strategy, analytics and campaign management at the University of Toronto Mississauga.</p>
           </article>
           <article class="edu-card edu-teal offset reveal from-right">
             <p class="k">Anna University</p>
             <h3>BTech, Information Technology</h3>
-            <p>Engineering degree that underpins the technical side of the practice: tracking, APIs, data and automation logic.</p>
+            <p>My engineering degree underpins the technical side of my work: tracking, APIs, data and automation logic.</p>
             <span class="medal">★ Gold Medalist</span>
           </article>
         </div>
 
-        <div class="nova reveal">
-          <div class="knight" aria-hidden="true">♞</div>
-          <div>
-            <h2>Also building: Novaknights Digital Growth Studio</h2>
-            <p>Alongside the job search, Subi is developing Novaknights, an AI visibility and lead systems studio for Canadian small and medium businesses: getting recommended by AI engines, and never missing an enquiry. Your Growth · Our Battle.</p>
-          </div>
-          <a class="handle" href="https://www.instagram.com/novaknights_digital_studio" target="_blank" rel="noopener">@novaknights_digital_studio</a>
-        </div>
       </div>
     </div>
   </section>
@@ -678,7 +671,7 @@ footer a:hover{color:var(--teal);text-decoration:underline;text-underline-offset
     <div class="contact reveal" id="contact">
       <p class="k">Contact: available immediately</p>
       <h2>Looking for a marketing operations specialist who <span class="serif-i">owns the numbers?</span></h2>
-      <p>Subi is available immediately for a full-time remote role anywhere in Canada. Canadian Permanent Resident, no sponsorship required, based in Brampton, Ontario. The fastest way to reach her is email or LinkedIn.</p>
+      <p>I am available immediately for a full-time remote role anywhere in Canada. I am a Canadian Permanent Resident based in Brampton, Ontario, and I do not require sponsorship. The fastest way to reach me is email or LinkedIn.</p>
       <div class="contact-actions">
         <a class="btn btn-amber" href="mailto:subis.na@gmail.com?subject=Marketing%20Operations%20opportunity%20for%20Subitchaka%20Nagasundaram">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
@@ -715,7 +708,7 @@ footer a:hover{color:var(--teal);text-decoration:underline;text-underline-offset
     </footer>
     <div class="f-bottom">
       <span>© Subitchaka Nagasundaram · Brampton, Ontario, Canada</span>
-      <span>♞ Your Growth · Our Battle</span>
+      <span>Available immediately · Remote across Canada</span>
     </div>
   </div>
 </main>
