@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Surprise For You · 2027</title>
+<meta name="description" content="A surprise for you. Tap the lucky bag and open your 2027 wish.">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:22px;
+    font-family:Georgia,'Playfair Display',serif;color:#6b4a3f;text-align:center;overflow:hidden;
+    background:
+      radial-gradient(circle at 12% 10%,#ffe3ec 0,transparent 42%),
+      radial-gradient(circle at 88% 12%,#e6ddff 0,transparent 44%),
+      radial-gradient(circle at 85% 88%,#d9f2e4 0,transparent 42%),
+      radial-gradient(circle at 10% 90%,#ffedd2 0,transparent 42%),
+      linear-gradient(155deg,#fff8f1,#fdf0f4 45%,#f1ecff);}
+  .orb{position:fixed;border-radius:50%;filter:blur(2px);opacity:.55;pointer-events:none;animation:float 7s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-16px)}}
+  .card{position:relative;width:min(94vw,520px);padding:38px 26px 34px;border-radius:38px;
+    background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,246,238,.82));
+    border:1px solid rgba(212,168,87,.45);
+    box-shadow:0 30px 70px rgba(201,131,116,.28),inset 0 1px 0 #fff;}
+  .eyebrow{font-family:system-ui,sans-serif;letter-spacing:.34em;font-size:11px;font-weight:700;color:#c98374;margin:0 0 8px}
+  h1{margin:0;font-size:clamp(38px,10vw,54px);line-height:1.05;font-weight:600}
+  h1 .gold{background:linear-gradient(120deg,#b97a4e,#e3b96a 45%,#c98374);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic}
+  .sub{font-family:system-ui,sans-serif;color:#9a7a6e;margin:12px 0 4px;font-size:15px}
+  button{cursor:pointer;border:0;font:inherit}
+  .bagwrap{background:none;padding:6px;display:block;margin:6px auto 2px;transition:transform .25s}
+  .bagwrap:hover,.bagwrap:focus-visible{transform:translateY(-4px) scale(1.02);outline:none}
+  .bag{width:min(72vw,300px);height:auto;filter:drop-shadow(0 22px 26px rgba(201,131,116,.35));animation:bob 3.4s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-7px) rotate(-1deg)}}
+  .tap{font-family:system-ui,sans-serif;font-weight:700;color:#b97a4e;margin:2px 0 0}
+  .hidden{display:none!important}
+  .wish{font-size:clamp(21px,5.6vw,27px);line-height:1.45;font-style:italic;margin:20px 6px 8px;color:#7a5546}
+  .sign{font-family:system-ui,sans-serif;color:#9a7a6e;margin:16px 0 0}
+  .btn{margin-top:18px;padding:13px 24px;border-radius:999px;color:#fff;font-family:system-ui,sans-serif;font-weight:700;font-size:15px;
+    background:linear-gradient(135deg,#e3b96a,#d98a7a);box-shadow:0 12px 26px rgba(217,138,122,.4)}
+  .burst{position:fixed;pointer-events:none;z-index:9;animation:burst 1.8s ease-out forwards}
+  @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(300deg);opacity:0}}
+  .sparkle{color:#d4a857;letter-spacing:.5em;margin:0}
+</style>
+</head>
+<body>
+  <span class="orb" style="width:90px;height:90px;left:6%;top:12%;background:#ffd6e3"></span>
+  <span class="orb" style="width:60px;height:60px;right:9%;top:20%;background:#d8ccff;animation-delay:1.2s"></span>
+  <span class="orb" style="width:70px;height:70px;right:14%;bottom:10%;background:#c9ecd9;animation-delay:2s"></span>
+  <span class="orb" style="width:46px;height:46px;left:13%;bottom:16%;background:#ffe0b8;animation-delay:.6s"></span>
+
+  <main class="card" id="closed">
+    <p class="eyebrow"></p>
+    <h1>A Surprise<br><span class="gold">For You</span></h1>
+    <button class="bagwrap" id="bagBtn" aria-label="Tap the lucky bag to open your 2027 wish">
+      <svg class="bag" viewBox="0 0 300 300" role="img" aria-label="Glossy pastel lucky bag with a gold bow, flowers and coins">
+        <defs>
+          <linearGradient id="bagBody" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffd9e4"/><stop offset=".45" stop-color="#f6b8cd"/>
+            <stop offset=".78" stop-color="#e7c9f2"/><stop offset="1" stop-color="#cdbcf0"/>
+          </linearGradient>
+          <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f7dd9a"/><stop offset=".5" stop-color="#e3b96a"/><stop offset="1" stop-color="#c98d4e"/>
+          </linearGradient>
+          <radialGradient id="shine" cx=".32" cy=".24" r=".55">
+            <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <!-- gathered top -->
+        <path d="M105 92 C92 58 108 34 128 52 C138 34 162 34 172 52 C192 34 208 58 195 92 C172 104 128 104 105 92Z" fill="url(#bagBody)"/>
+        <!-- bag body -->
+        <path d="M102 96 C58 132 44 190 62 232 C82 278 218 278 238 232 C256 190 242 132 198 96 C170 110 130 110 102 96Z" fill="url(#bagBody)"/>
+        <path d="M102 96 C58 132 44 190 62 232 C82 278 218 278 238 232 C256 190 242 132 198 96 C170 110 130 110 102 96Z" fill="url(#shine)"/>
+        <!-- gold band + bow -->
+        <rect x="98" y="92" width="104" height="20" rx="10" fill="url(#gold)"/>
+        <path d="M150 102 C122 72 88 82 94 104 C99 124 132 122 150 102Z" fill="url(#gold)"/>
+        <path d="M150 102 C178 72 212 82 206 104 C201 124 168 122 150 102Z" fill="url(#gold)"/>
+        <circle cx="150" cy="102" r="13" fill="#f2cd7e" stroke="#c98d4e" stroke-width="2"/>
+        <!-- 2027 medallion -->
+        <circle cx="150" cy="188" r="46" fill="#fffaf2" stroke="url(#gold)" stroke-width="5"/>
+        <circle cx="150" cy="188" r="37" fill="none" stroke="#f0c9d4" stroke-width="2" stroke-dasharray="3 5"/>
+        <text x="150" y="200" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#b97a4e">2027</text>
+        <!-- flowers, pearls, coins -->
+        <g font-size="24"><text x="66" y="176">🌸</text><text x="214" y="168">🌷</text><text x="224" y="226">🌼</text><text x="52" y="232">🌺</text></g>
+        <g fill="#fff" stroke="#ecd9c8"><circle cx="92" cy="146" r="6"/><circle cx="210" cy="140" r="5"/><circle cx="104" cy="246" r="5"/><circle cx="198" cy="248" r="6"/></g>
+        <g fill="url(#gold)" stroke="#c98d4e"><circle cx="82" cy="262" r="11"/><circle cx="218" cy="262" r="11"/><circle cx="150" cy="272" r="9"/></g>
+        <g fill="#e3b96a" font-size="18"><text x="58" y="112">✦</text><text x="230" y="104">✦</text><text x="238" y="196">✦</text></g>
+      </svg>
+    </button>
+    <p class="tap">Tap the lucky bag ✨</p><p class="sign" style="font-size:20px;font-weight:700;color:#b97a4e">From Subi</p>
+  </main>
+
+  <main class="card hidden" id="opened">
+    <p class="sparkle">✦ ✨ ✦</p>
+    <h1>Wonderful<br><span class="gold">2027</span></h1>
+    <p class="wish" id="wish">“Your year is filled with laughter, health, warmth and love.”</p>
+    <button class="btn" id="againBtn">✨ Another Blessing</button>
+    <p class="sign">With love, Subi</p>
+  </main>
+
+<script>
+  const blessings = [
+    "Your year is filled with laughter, health, warmth and love.",
+    "Your home is filled with warmth, your heart is light, and your days are full of easy laughter.",
+    "Good health, steady happiness and beautiful memories are yours all through 2027.",
+    "Your table is full, your people are close, and your year is bright with colour.",
+    "2027 brings you success in your work, peace in your heart and joy in every season."
+  ];
+  let i = 0;
+  function pop(x, y) {
+    const bits = ["✨","🌸","💖","⭐","🎊","🌈"];
+    for (let n = 0; n < 60; n++) {
+      const s = document.createElement("span");
+      s.className = "burst";
+      s.textContent = bits[n % bits.length];
+      s.style.left = x + "px"; s.style.top = y + "px";
+      s.style.fontSize = (16 + Math.random() * 18) + "px";
+      s.style.setProperty("--x", (Math.random() * 460 - 230) + "px");
+      s.style.setProperty("--y", (Math.random() * -380 - 30) + "px");
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 1900);
+    }
+  }
+  document.getElementById("bagBtn").addEventListener("click", e => {
+    pop(e.clientX, e.clientY);
+    document.getElementById("closed").classList.add("hidden");
+    document.getElementById("opened").classList.remove("hidden");
+  });
+  document.getElementById("againBtn").addEventListener("click", e => {
+    pop(e.clientX, e.clientY);
+    i = (i + 1) % blessings.length;
+    document.getElementById("wish").textContent = "“" + blessings[i] + "”";
+  });
+</script>
+</body>
+</html>
